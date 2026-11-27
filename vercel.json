@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/managed-campaigns", "destination": "/influencer-marketing", "permanent": true },
+    { "source": "/always-on", "destination": "/influencer-marketing", "permanent": true },
+    { "source": "/enterprise", "destination": "/influencer-marketing", "permanent": true },
+    { "source": "/dei-strategy", "destination": "/influencer-marketing", "permanent": true },
+    { "source": "/about", "destination": "/influencer-marketing", "permanent": true },
+    { "source": "/contact", "destination": "/influencer-marketing#contact", "permanent": true },
+    { "source": "/careers", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

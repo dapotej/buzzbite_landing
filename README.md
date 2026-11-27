@@ -1,0 +1,16 @@
+# Buzzbite website
+
+Marketing site for [Buzzbite](https://buzzbite.io): social media on autopilot, plus Buzzbite's influencer marketing service.
+Static HTML and CSS, no build step. Hosted on Vercel.
+
+| Page | File |
+|---|---|
+| Home: social media on autopilot | `index.html` |
+| Influencer marketing | `influencer-marketing.html` (served at `/influencer-marketing`) |
+| Blog | `blog.html`, `blog-post.html`, `blog/posts.json` (older design, loads `nav.html`/`footer.html` via `components.js`) |
+
+- Shared styles: `site.css`. Images and logos: `assets/`.
+- Forms (`site.js`): the waitlist, campaign enquiries and creator sign-ups are sent to the Buzzbite app
+  (`https://app.buzzbite.io/api/public/leads`) and listed in the app under **Website sign-ups**.
+- `vercel.json`: clean URLs, and redirects from the old influencer-era pages to the new ones.
+- Local preview: `python3 server.py`, then open http://localhost:5000 (old-style `.html` URLs only).

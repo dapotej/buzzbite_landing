@@ -1,565 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Buzzbite — The Creator OS for DTC Brands</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-  :root {
-    --purple:#5B26CF;--purple-mid:#8D68DD;--purple-light:#BDA8EC;
-    --purple-pale:#DED4F5;--orange:#F4522B;--yellow:#F0A830;
-    --teal:#0A5E61;--green:#BCF3BC;--blue:#00CCFF;--red:#FF134E;
-    --black:#0A0A0A;--white:#FFFFFF;--max-w:1280px;--px:48px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
-  .container{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);}
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(10,10,10,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(91,38,207,0.18);}
-  .nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);display:flex;align-items:center;justify-content:space-between;}
-  .nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
-  .nav-links>li{position:relative;}
-  .nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;white-space:nowrap;}
-  .nav-links a:hover,.nav-links a.active{color:var(--white);}
-  .nav-cta{background:var(--purple)!important;color:var(--white)!important;padding:10px 22px!important;border-radius:6px;font-weight:600!important;}
-  .nav-cta:hover{background:#6f35e8!important;}
-  .nav-dropdown-trigger{cursor:pointer;display:flex;align-items:center;gap:5px;}
-  .nav-dropdown-trigger svg{transition:transform 0.2s;}
-  .nav-links>li.open .nav-dropdown-trigger svg{transform:rotate(180deg);}
-  .nav-dropdown{visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#13131f;border:1px solid rgba(91,38,207,0.25);border-radius:12px;padding:8px;min-width:220px;box-shadow:0 20px 40px rgba(0,0,0,0.5);transition:opacity 0.15s ease,visibility 0.15s ease;}
-  .nav-dropdown::after{content:'';position:absolute;top:-16px;left:0;right:0;height:16px;}
-  .nav-dropdown::before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;background:#13131f;border-left:1px solid rgba(91,38,207,0.25);border-top:1px solid rgba(91,38,207,0.25);transform:translateX(-50%) rotate(45deg);}
-  .nav-links>li.open .nav-dropdown{visibility:visible;opacity:1;pointer-events:auto;}
-  .nav-dropdown a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13px!important;font-weight:500!important;color:rgba(255,255,255,0.65)!important;transition:background 0.15s,color 0.15s!important;}
-  .nav-dropdown a:hover{background:rgba(91,38,207,0.15);color:var(--white)!important;}
-  .nav-dropdown a .dd-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
-  .nav-dropdown-divider{height:1px;background:rgba(255,255,255,0.06);margin:6px 4px;}
-  footer{padding:64px 0 36px;border-top:1px solid rgba(255,255,255,0.07);}
-  .footer-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);}
-  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px;}
-  .footer-brand p{font-size:13px;color:rgba(255,255,255,0.38);line-height:1.7;margin-top:14px;max-width:260px;}
-  .footer-col h4{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:18px;}
-  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
-  .footer-col a{font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;}
-  .footer-col a:hover{color:var(--white);}
-  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.06);font-size:13px;color:rgba(255,255,255,0.28);}
-  .section{padding:100px 0;}
-  .section-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);}
-  .section-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple-light);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
-  .section-tag::before{content:'';display:block;width:24px;height:2px;background:var(--purple);border-radius:2px;}
-  .section-title{font-size:clamp(34px,3.8vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:18px;}
-  .section-subtitle{font-size:16px;color:rgba(255,255,255,0.52);line-height:1.75;max-width:560px;}
-  .page-hero{padding:160px 0 80px;position:relative;overflow:hidden;}
-  .page-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 60% 40%,rgba(91,38,207,0.2) 0%,transparent 65%);}
-  .page-hero-grid{position:absolute;inset:0;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:64px 64px;}
-  .page-hero-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);position:relative;z-index:1;}
-  .page-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(91,38,207,0.14);border:1px solid rgba(91,38,207,0.38);border-radius:100px;padding:7px 16px;font-size:11px;font-weight:700;color:var(--purple-light);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:24px;}
-  .page-hero h1{font-size:clamp(42px,5vw,68px);font-weight:800;line-height:1.07;letter-spacing:-2px;margin-bottom:20px;}
-  .page-hero p{font-size:18px;color:rgba(255,255,255,0.6);line-height:1.75;max-width:540px;margin-bottom:36px;}
-  .page-hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-  .btn-primary{background:var(--purple);color:var(--white);padding:15px 30px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s,background 0.2s;}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,38,207,0.48);background:#6f35e8;}
-  .btn-outline{border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;}
-  .btn-outline:hover{border-color:var(--purple);color:var(--white);}
-  .btn-teal{background:var(--teal);color:var(--white);padding:15px 30px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s;}
-  .btn-teal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,94,97,0.5);}
-  .btn-white{background:var(--white);color:var(--purple);padding:15px 30px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;white-space:nowrap;}
-  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
-  .card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:32px;transition:transform 0.3s,border-color 0.3s;}
-  .card:hover{transform:translateY(-4px);border-color:rgba(91,38,207,0.35);}
-  .cta-band{margin:0 auto 100px;padding:0 var(--px);max-width:var(--max-w);}
-  .cta-band-inner{background:var(--purple);border-radius:20px;padding:64px 72px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden;}
-  .cta-band-inner::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.06);}
-  .cta-band-inner h2{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:8px;}
-  .cta-band-inner p{font-size:15px;color:rgba(255,255,255,0.72);}
-  .cta-band-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0;position:relative;z-index:1;}
-  .cta-note{font-size:12px;color:rgba(255,255,255,0.5);}
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
-
-  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.75)}}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-  @keyframes underline{to{transform:scaleX(1)}}
-  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;}
-  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 68% 42%,rgba(91,38,207,0.22) 0%,transparent 65%);}
-  .hero-grid-lines{position:absolute;inset:0;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,0.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.8) 1px,transparent 1px);background-size:60px 60px;}
-  .hero-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--px);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;width:100%;position:relative;z-index:1;}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(91,38,207,0.14);border:1px solid rgba(91,38,207,0.4);border-radius:100px;padding:7px 16px;font-size:11px;font-weight:700;color:var(--purple-light);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:24px;animation:fadeUp .5s ease both;}
-  .badge-pulse{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite;}
-  .hero h1{font-size:clamp(44px,5vw,70px);font-weight:800;line-height:1.06;letter-spacing:-2.5px;margin-bottom:20px;animation:fadeUp .5s .1s ease both;}
-  .hero h1 .accent{color:var(--purple);position:relative;}
-  .hero h1 .accent::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:var(--purple);border-radius:2px;transform:scaleX(0);transform-origin:left;animation:underline .5s .9s ease both;}
-  .hero-sub{font-size:16px;color:rgba(255,255,255,0.55);line-height:1.7;max-width:420px;margin-bottom:32px;animation:fadeUp .5s .2s ease both;}
-  .hero-actions{display:flex;align-items:center;gap:14px;animation:fadeUp .5s .3s ease both;}
-  .btn-ghost{color:rgba(255,255,255,0.6);font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .2s;padding:14px 4px;}
-  .btn-ghost:hover{color:var(--white);}
-  .btn-ghost .arr{transition:transform .2s;}
-  .btn-ghost:hover .arr{transform:translateX(4px);}
-  .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .col-r{padding-top:36px;}
-  .c-card{background:rgba(15,15,24,0.92);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;backdrop-filter:blur(16px);transition:border-color .2s;}
-  .c-card:hover{border-color:rgba(91,38,207,0.4);}
-  .c-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-  .c-emo{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
-  .c-name{font-size:13px;font-weight:700;}
-  .c-niche{font-size:11px;color:rgba(255,255,255,0.38);}
-  .c-score{display:flex;align-items:center;justify-content:space-between;background:rgba(91,38,207,0.15);border-radius:6px;padding:7px 10px;margin-bottom:8px;}
-  .cs-lbl{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,0.38);}
-  .cs-num{font-size:19px;font-weight:800;color:var(--purple-light);}
-  .c-tags{display:flex;gap:4px;flex-wrap:wrap;}
-  .c-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:100px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);}
-  .avg-badge{background:rgba(10,10,20,0.96);border:1px solid rgba(91,38,207,0.4);border-radius:12px;padding:16px 20px;}
-  .avg-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:2px;}
-  .avg-num{font-size:44px;font-weight:900;color:var(--purple);line-height:1;}
-  .avg-sub{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;}
-  .roas-chip{margin-top:10px;background:rgba(10,94,97,0.22);border:1px solid rgba(74,222,128,0.25);border-radius:7px;padding:8px 10px;}
-  .roas-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1px;}
-  .roas-val{font-size:15px;font-weight:800;color:#4ADE80;}
-  .ticker-wrap{overflow:hidden;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);padding:14px 0;background:rgba(91,38,207,0.06);}
-  .ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite;}
-  .ticker-item{display:inline-flex;align-items:center;gap:12px;padding:0 36px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.35);}
-  .ticker-item strong{color:var(--purple-light);}
-  .ticker-dot{width:4px;height:4px;border-radius:50%;background:rgba(91,38,207,0.5);flex-shrink:0;}
-  .problem-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;}
-  .prob-col{padding:36px;border-right:1px solid rgba(255,255,255,0.07);}
-  .prob-col:last-child{border-right:none;}
-  .prob-num{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(91,38,207,.55);margin-bottom:14px;}
-  .prob-col h3{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.3px;margin-bottom:10px;}
-  .prob-col p{font-size:13px;color:rgba(255,255,255,0.48);line-height:1.7;}
-  .prob-callout{margin-top:20px;padding:18px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);}
-  .prob-stat{font-size:30px;font-weight:800;color:var(--purple-light);letter-spacing:-1px;line-height:1;margin-bottom:5px;}
-  .prob-desc{font-size:12px;color:rgba(255,255,255,0.38);line-height:1.55;}
-  .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;}
-  .step-col{padding:0 40px;border-right:1px solid rgba(255,255,255,0.07);}
-  .step-col:first-child{padding-left:0;}
-  .step-col:last-child{border-right:none;padding-right:0;}
-  .step-n{font-size:56px;font-weight:900;color:rgba(91,38,207,.15);line-height:1;margin-bottom:14px;}
-  .step-pill{display:inline-block;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px;}
-  .step-col h3{font-size:16px;font-weight:700;letter-spacing:-.3px;margin-bottom:9px;}
-  .step-col p{font-size:13px;color:rgba(255,255,255,0.48);line-height:1.7;}
-  .mockup-wrap{margin-top:56px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 0 1px rgba(91,38,207,0.2);}
-  .m-bar{background:#161620;padding:13px 18px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,0.07);}
-  .m-dot{width:11px;height:11px;border-radius:50%;}
-  .m-url{flex:1;background:rgba(255,255,255,0.05);border-radius:5px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,0.3);margin:0 14px;font-family:monospace;}
-  .m-body{background:#0f0f18;display:grid;grid-template-columns:200px 1fr;min-height:480px;}
-  .m-side{background:#12121e;border-right:1px solid rgba(255,255,255,0.06);padding:20px 14px;}
-  .m-logo-row{display:flex;align-items:center;gap:9px;margin-bottom:26px;padding:0 6px;}
-  .m-logo-row span{font-size:14px;font-weight:700;}
-  .m-sec{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.18);padding:14px 8px 5px;}
-  .m-item{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:7px;font-size:12px;color:rgba(255,255,255,0.42);cursor:default;margin-bottom:1px;}
-  .m-item.on{background:rgba(91,38,207,0.18);color:var(--white);font-weight:600;}
-  .m-main{padding:24px 26px;}
-  .m-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
-  .m-title{font-size:16px;font-weight:700;}
-  .m-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:7px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,0.3);width:240px;}
-  .m-chips{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
-  .m-chip{padding:5px 12px;border-radius:100px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);}
-  .m-chip.on{background:rgba(91,38,207,0.18);border-color:rgba(91,38,207,0.45);color:var(--purple-light);}
-  .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-  .m-tile{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:14px;}
-  .mt-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-  .mt-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
-  .mt-name{font-size:12px;font-weight:700;}
-  .mt-handle{font-size:10px;color:rgba(255,255,255,0.3);}
-  .mt-bar{display:flex;align-items:center;justify-content:space-between;background:rgba(91,38,207,0.1);border-radius:5px;padding:5px 8px;margin-bottom:6px;}
-  .mt-lbl{font-size:8px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:.4px;}
-  .mt-num{font-size:14px;font-weight:800;color:var(--purple-light);}
-  .mt-tags{display:flex;gap:4px;}
-  .mt-tag{font-size:9px;padding:2px 6px;border-radius:100px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.45);}
-  .mt-btn{display:block;text-align:center;margin-top:8px;padding:6px;border-radius:5px;font-size:11px;font-weight:700;background:rgba(91,38,207,0.18);color:var(--purple-light);border:1px solid rgba(91,38,207,0.28);}
-  .pillars-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px;}
-  .pillar{padding:32px;border:1px solid rgba(255,255,255,0.07);border-radius:14px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s;}
-  .pillar:hover{border-color:rgba(91,38,207,0.38);transform:translateY(-3px);}
-  .pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
-  .p1::before{background:var(--purple)} .p2::before{background:var(--orange)} .p3::before{background:#4ADE80} .p4::before{background:var(--yellow)}
-  .pillar-icon{font-size:28px;margin-bottom:14px;}
-  .pillar h3{font-size:17px;font-weight:700;margin-bottom:7px;letter-spacing:-.2px;}
-  .pillar p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;}
-  .pillar-quote{font-size:12px;font-style:italic;color:rgba(255,255,255,0.72);margin-top:14px;padding-left:12px;border-left:2px solid rgba(91,38,207,0.5);}
-  .managed-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
-  .managed-cards{display:flex;flex-direction:column;gap:14px;}
-  .mc{background:rgba(10,94,97,0.1);border:1px solid rgba(10,94,97,0.25);border-radius:12px;padding:20px;}
-  .mc h4{font-size:14px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:8px;}
-  .mc p{font-size:12px;color:rgba(255,255,255,0.48);line-height:1.6;}
-  .mc-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(10,94,97,0.3);color:#4ADE80;letter-spacing:.5px;}
-  .cmp-table{margin-top:48px;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;}
-  .cmp-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:rgba(255,255,255,0.03);padding:14px 28px;border-bottom:1px solid rgba(255,255,255,0.07);}
-  .cmp-head span{font-size:12px;font-weight:700;color:rgba(255,255,255,0.38);letter-spacing:.3px;}
-  .cmp-head .bb{color:var(--purple-light);}
-  .cmp-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,0.04);transition:background .15s;}
-  .cmp-row:hover{background:rgba(91,38,207,0.05);}
-  .cmp-row:last-child{border-bottom:none;}
-  .cmp-row span:first-child{font-size:13px;color:rgba(255,255,255,0.6);font-weight:500;}
-  .ck{color:#4ADE80;font-size:16px;} .cx{color:rgba(255,255,255,0.18);font-size:16px;} .cp{color:var(--yellow);font-size:11px;font-weight:700;}
-  .price-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
-  .price-box{border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:30px;position:relative;transition:transform .25s;}
-  .price-box:hover{transform:translateY(-3px);}
-  .price-box.hot{border-color:var(--purple);background:rgba(91,38,207,0.08);}
-  .pb-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 14px;border-radius:100px;white-space:nowrap;}
-  .pb-name{font-size:11px;font-weight:700;color:rgba(255,255,255,0.38);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
-  .pb-price{font-size:40px;font-weight:800;letter-spacing:-2px;margin-bottom:3px;line-height:1;}
-  .pb-period{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:22px;}
-  .pb-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
-  .pb-feats li{font-size:12px;color:rgba(255,255,255,0.58);display:flex;align-items:center;gap:8px;}
-  .pb-feats li::before{content:'✓';color:var(--purple-light);font-weight:700;flex-shrink:0;}
-  .pb-btn{display:block;text-align:center;padding:12px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
-  .price-box.hot .pb-btn{background:var(--purple);color:#fff;}
-  .price-box.hot .pb-btn:hover{background:#6f35e8;}
-  .price-box:not(.hot) .pb-btn{border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.65);}
-  .price-box:not(.hot) .pb-btn:hover{border-color:rgba(91,38,207,0.5);color:#fff;}
-  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
-  .testi{padding:26px;border:1px solid rgba(255,255,255,0.07);border-radius:14px;transition:transform .25s,border-color .25s;}
-  .testi:hover{transform:translateY(-3px);border-color:rgba(91,38,207,0.28);}
-  .testi-txt{font-size:13px;line-height:1.75;color:rgba(255,255,255,0.72);font-style:italic;margin-bottom:18px;}
-  .testi-author{display:flex;align-items:center;gap:10px;}
-  .tav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
-  .t-name{font-size:13px;font-weight:700;}
-  .t-role{font-size:11px;color:rgba(255,255,255,0.38);}
-  .cta-box{background:var(--purple);border-radius:18px;padding:56px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;overflow:hidden;}
-  .cta-box::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.07);}
-  .cta-box h2{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;position:relative;z-index:1;}
-  .cta-box p{font-size:14px;color:rgba(255,255,255,0.7);position:relative;z-index:1;}
-  .cta-side{flex-shrink:0;display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1;}
-  .cta-note{font-size:11px;color:rgba(255,255,255,0.5);}
-</style>
-  <link rel="stylesheet" href="/responsive.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzbite: your social media, on autopilot</title>
+<meta name="description" content="Buzzbite learns your brand, plans your month, makes the posts (photos, videos, carousels and captions) and publishes them. All you do is approve.">
+<link rel="canonical" href="https://buzzbite.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buzzbite.io/">
+<meta property="og:title" content="Buzzbite: your social media, on autopilot">
+<meta property="og:description" content="Buzzbite plans, makes and posts your social media in your brand. All you do is approve.">
+<meta property="og:image" content="https://buzzbite.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0A14">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<div id="nav-placeholder"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- HERO -->
+<header class="wrap nav">
+  <a class="brand" href="/" aria-label="Buzzbite home"><img src="/assets/wordmark-white.png" alt="Buzzbite" width="143" height="28"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#makes">What it makes</a>
+    <a href="#who">Who it's for</a>
+    <a href="/influencer-marketing">Influencer marketing</a>
+  </nav>
+  <a class="btn btn-lime btn-sm" href="#waitlist">Join the waitlist</a>
+</header>
+
+<main id="main">
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid-lines"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-badge"><span class="badge-pulse"></span>Early Access &middot; DTC Beauty Brands</div>
-      <h1>Prove your creator spend<br>actually <span class="accent">works</span>.</h1>
-      <p class="hero-sub">Buzzbite is the creator operating system for DTC brands &mdash; discover, brief, gift, and measure nano &amp; micro-creators across every market, tied to real revenue data.</p>
-      <div class="hero-actions">
-        <a href="https://app.buzzbite.io/" class="btn-primary">Get Started &rarr;</a>
-        <a href="#how-it-works" class="btn-ghost">See how it works <span class="arr">&rarr;</span></a>
-      </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Early access opening soon</span>
+      <h1 class="display h1">Your social media, <span class="violet">on autopilot.</span></h1>
+      <p class="lede">Buzzbite learns your brand, plans your month, makes the posts (photos, videos, carousels and captions) and publishes them. All you do is approve.</p>
+      <form class="inline-form" id="hero-waitlist" data-kind="waitlist" novalidate>
+        <label class="sr-only" for="hero-email">Work email</label>
+        <input class="done-hide" id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-lime done-hide" type="submit">Join the waitlist</button>
+        <p class="form-msg" role="status" tabindex="-1"></p>
+      </form>
+      <p class="note">Instagram and LinkedIn today. More platforms on the way.</p>
     </div>
-    <div>
-      <div class="cards-grid">
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="c-card" style="animation:float 6s ease-in-out infinite;">
-            <div class="c-top"><div class="c-emo" style="background:rgba(244,82,43,0.15);">🎨</div><div><div class="c-name">Amara O.</div><div class="c-niche">Beauty &middot; 84K &middot; Nano</div></div></div>
-            <div class="c-score"><span class="cs-lbl">Buzz Score</span><span class="cs-num">94</span></div>
-            <div class="c-tags"><span class="c-tag">BAME</span><span class="c-tag">High Trust</span></div>
-          </div>
-          <div class="c-card" style="animation:float 7.5s ease-in-out -3s infinite;">
-            <div class="c-top"><div class="c-emo" style="background:rgba(91,38,207,0.15);">📷</div><div><div class="c-name">Mei-Lin C.</div><div class="c-niche">Skincare &middot; 92K &middot; Micro</div></div></div>
-            <div class="c-score"><span class="cs-lbl">Buzz Score</span><span class="cs-num">89</span></div>
-            <div class="c-tags"><span class="c-tag">East Asian</span></div>
-          </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="slab"></div>
+      <div class="cal">
+        <div class="cal-head"><strong>March</strong><span>12 posts planned</span></div>
+        <div class="cal-grid">
+          <i></i><i style="background-image:url(/assets/img/crowd.webp)"></i><i></i><i style="background:#FF5A1F"></i><i></i><i style="background-image:url(/assets/img/office.webp)"></i><i></i>
+          <i style="background:#17122A"></i><i></i><i style="background-image:url(/assets/img/traffic.webp)"></i><i></i><i style="background:#D6FF4F"></i><i></i><i style="background:#A88BF0"></i>
         </div>
-        <div style="display:flex;flex-direction:column;gap:12px;padding-top:36px;">
-          <div class="c-card" style="animation:float 6.5s ease-in-out -1.5s infinite;">
-            <div class="c-top"><div class="c-emo" style="background:rgba(0,204,255,0.1);">🎤</div><div><div class="c-name">Priya M.</div><div class="c-niche">Skincare &middot; 210K &middot; Micro</div></div></div>
-            <div class="c-score"><span class="cs-lbl">Buzz Score</span><span class="cs-num">88</span></div>
-            <div class="c-tags"><span class="c-tag">South Asian</span></div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-top"><span>Thursday · 10:00</span><span>To review</span></div>
+          <div class="post" style="background-image:url(/assets/img/crowd.webp)">
+            <span class="tag">THIS WEEKEND</span>
+            <p class="line">Live music is <span class="lime">back</span> on the terrace</p>
           </div>
-          <div class="avg-badge">
-            <div class="avg-lbl">Avg. Buzz Score</div>
-            <div class="avg-num">92</div>
-            <div class="avg-sub">across matched creators</div>
-          </div>
-          <div class="c-card" style="animation:float 8s ease-in-out -4s infinite;">
-            <div class="c-top"><div class="c-emo" style="background:rgba(240,168,48,0.12);">✨</div><div><div class="c-name">Kofi A.</div><div class="c-niche">Grooming &middot; 145K &middot; Micro</div></div></div>
-            <div class="c-score"><span class="cs-lbl">Buzz Score</span><span class="cs-num">96</span></div>
-            <div class="roas-chip"><span class="roas-lbl">Revenue Attribution</span><span class="roas-val">3.4&times; better ROAS</span></div>
+          <div class="screen-body">
+            <p>Saturday nights just got better. Live sets from 7pm, small plates till late. Book a table before it fills up.</p>
+            <div class="screen-actions"><span>Approve</span><span>Change</span></div>
           </div>
         </div>
       </div>
+      <div class="toast toast-light"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C0A14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Posted to Instagram and LinkedIn</div>
+      <div class="toast toast-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A88BF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>3 new trend ideas for your brand</div>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-track"><span class="ticker-item"><span class="ticker-dot"></span><strong>50K+</strong> nano &amp; micro-creators</span><span class="ticker-item"><span class="ticker-dot"></span><strong>3.4&times;</strong> better ROAS than macro</span><span class="ticker-item"><span class="ticker-dot"></span>Beauty &amp; personal care first</span><span class="ticker-item"><span class="ticker-dot"></span><strong>CAC &middot; ROAS &middot; LTV</strong> attribution</span><span class="ticker-item"><span class="ticker-dot"></span>Gifting &rarr; paid pipeline built-in</span><span class="ticker-item"><span class="ticker-dot"></span><strong>2 weeks</strong> brief to live</span><span class="ticker-item"><span class="ticker-dot"></span>Multi-market from day one</span><span class="ticker-item"><span class="ticker-dot"></span><strong>50K+</strong> nano &amp; micro-creators</span><span class="ticker-item"><span class="ticker-dot"></span><strong>3.4&times;</strong> better ROAS than macro</span><span class="ticker-item"><span class="ticker-dot"></span>Beauty &amp; personal care first</span><span class="ticker-item"><span class="ticker-dot"></span><strong>CAC &middot; ROAS &middot; LTV</strong> attribution</span><span class="ticker-item"><span class="ticker-dot"></span>Gifting &rarr; paid pipeline built-in</span><span class="ticker-item"><span class="ticker-dot"></span><strong>2 weeks</strong> brief to live</span><span class="ticker-item"><span class="ticker-dot"></span>Multi-market from day one</span><span class="ticker-item"><span class="ticker-dot"></span><strong>50K+</strong> nano &amp; micro-creators</span><span class="ticker-item"><span class="ticker-dot"></span><strong>3.4&times;</strong> better ROAS than macro</span><span class="ticker-item"><span class="ticker-dot"></span>Beauty &amp; personal care first</span><span class="ticker-item"><span class="ticker-dot"></span><strong>CAC &middot; ROAS &middot; LTV</strong> attribution</span><span class="ticker-item"><span class="ticker-dot"></span>Gifting &rarr; paid pipeline built-in</span><span class="ticker-item"><span class="ticker-dot"></span><strong>2 weeks</strong> brief to live</span><span class="ticker-item"><span class="ticker-dot"></span>Multi-market from day one</span><span class="ticker-item"><span class="ticker-dot"></span><strong>50K+</strong> nano &amp; micro-creators</span><span class="ticker-item"><span class="ticker-dot"></span><strong>3.4&times;</strong> better ROAS than macro</span><span class="ticker-item"><span class="ticker-dot"></span>Beauty &amp; personal care first</span><span class="ticker-item"><span class="ticker-dot"></span><strong>CAC &middot; ROAS &middot; LTV</strong> attribution</span><span class="ticker-item"><span class="ticker-dot"></span>Gifting &rarr; paid pipeline built-in</span><span class="ticker-item"><span class="ticker-dot"></span><strong>2 weeks</strong> brief to live</span><span class="ticker-item"><span class="ticker-dot"></span>Multi-market from day one</span></div>
-</div>
-
-<!-- PROBLEM -->
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="section-tag">The Problem</div>
-    <h2 class="section-title" style="max-width:560px;">Your influencer programme isn&rsquo;t working.<br><span style="color:rgba(255,255,255,0.38);font-weight:500;">You already know it.</span></h2>
-    <div class="problem-cols">
-      <div class="prob-col">
-        <div class="prob-num">01</div>
-        <h3>ROI is impossible to prove</h3>
-        <p>Impressions don&rsquo;t survive a CFO conversation. Most teams can&rsquo;t tie a creator post to CAC, ROAS, or LTV &mdash; so budgets get cut.</p>
-        <div class="prob-callout"><div class="prob-stat">~70%</div><div class="prob-desc">of spend goes to macro-creators, despite nano/micro consistently outperforming on conversion</div></div>
-      </div>
-      <div class="prob-col">
-        <div class="prob-num">02</div>
-        <h3>Ops still runs on spreadsheets</h3>
-        <p>Briefs in docs. Payments in emails. Gifting tracked manually. Every campaign reinvents the wheel &mdash; and nothing compounds.</p>
-        <div class="prob-callout"><div class="prob-stat">3&times;</div><div class="prob-desc">the overhead running programmes across more than two markets without a proper workflow</div></div>
-      </div>
-      <div class="prob-col">
-        <div class="prob-num">03</div>
-        <h3>The best creators are invisible</h3>
-        <p>Discovery tools rank by followers. The nano and micro-creators with genuine community trust &mdash; the ones who actually convert &mdash; never surface.</p>
-        <div class="prob-callout"><div class="prob-stat">12%</div><div class="prob-desc">of influencer managers currently prioritise diversity when selecting creators</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section reveal" id="how-it-works" style="background:rgba(91,38,207,0.04);border-top:1px solid rgba(91,38,207,0.12);border-bottom:1px solid rgba(91,38,207,0.12);">
-  <div class="section-inner">
-    <div class="section-tag">How It Works</div>
-    <h2 class="section-title">Find. Run. Measure. Repeat.</h2>
-    <p class="section-subtitle" style="max-width:460px;">One workflow replacing your spreadsheets, DMs, and Google Docs &mdash; across every creator, every market.</p>
-    <div class="steps-row">
-      <div class="step-col">
-        <div class="step-n">01</div>
-        <div class="step-pill" style="background:rgba(91,38,207,0.18);color:var(--purple-light);">Discover</div>
-        <h3>Find creators your audience actually trusts</h3>
-        <p>Discovery starts from audience fit &mdash; not follower counts. Nano and micro-creators from under-represented communities surface as first-class options, not afterthoughts.</p>
-      </div>
-      <div class="step-col">
-        <div class="step-n">02</div>
-        <div class="step-pill" style="background:rgba(10,94,97,0.2);color:#4ADE80;">Run</div>
-        <h3>Gift, brief, approve, pay &mdash; one place</h3>
-        <p>Product seeding &rarr; performance tracking &rarr; paid briefs &rarr; approvals &rarr; payments. Live status board. Full visibility at every stage.</p>
-      </div>
-      <div class="step-col">
-        <div class="step-n">03</div>
-        <div class="step-pill" style="background:rgba(240,168,48,0.18);color:var(--yellow);">Measure</div>
-        <h3>See what&rsquo;s making money, cut what isn&rsquo;t</h3>
-        <p>Every campaign produces CAC, ROAS, and LTV data &mdash; not just reach. Know which creators drove revenue before the next brief goes out.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLATFORM -->
-<section class="section reveal" id="platform">
-  <div class="section-inner">
-    <div class="section-tag">The Platform</div>
-    <h2 class="section-title">One place for everything.</h2>
-    <p class="section-subtitle">Discovery &middot; Gifting &middot; Campaigns &middot; Payments &middot; Revenue Reporting</p>
-    <div class="mockup-wrap">
-      <div class="m-bar">
-        <div class="m-dot" style="background:#FF5F57;"></div>
-        <div class="m-dot" style="background:#FFBD2E;"></div>
-        <div class="m-dot" style="background:#28CA41;"></div>
-        <div class="m-url">🔒 app.buzzbite.io/discover</div>
-      </div>
-      <div class="m-body">
-        <div class="m-side">
-          <div class="m-logo-row"><svg width="28" height="28" viewBox="0 0 210 192.52" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#5b26cf" d="M205.17,93.97c-2.77,8.22-7.08,15.75-12.64,22.18-.1,.12-.14,.27-.11,.42,.59,2.96,.91,6.03,.91,9.14,0,25.42-20.7,46.08-46.08,46.08h-23.68l-10.82-38.98h24.3c1.62,0,3.24-.04,4.81-.21,19.28-1.33,36.33-11.03,47.57-25.42,.04,.12,0,0,.04,.12,4.98-6.43,8.79-13.73,11.16-21.69-.08-.08,.04,.08,0,0,1.83-6.1,2.82-12.53,2.82-19.2,0-11.7-3.07-22.73-8.38-32.31-1.53-2.74-3.23-5.31-5.18-7.8-3.03-4.06-6.55-7.71-10.45-10.99-2.07-1.74-4.27-3.32-6.59-4.81C162.51,3.86,150.19,0,137.04,0h-.25l-37.41,.12c-3.36,0-6.51,1.58-8.5,4.31-1.37,1.82-2.07,3.98-2.07,6.22,0,.95,.12,1.95,.42,2.9l16.92,59.6c1.12,3.82,4.6,6.47,8.63,6.47h32.47c7.13,0,15.22,2.16,21.26,5.16,.13,.06,.28,.02,.36-.1,3.58-5.74,5.92-12.31,6.61-19.35,.01-.13-.06-.25-.18-.3-8.2-3.6-18.54-6.14-28.05-6.14h-23.72l-10.74-38.16h24.26c1.62,0,3.24,.08,4.81,.29,6.64,.66,12.86,2.78,18.33,6.01,5.52,3.28,10.29,7.67,13.98,12.86,1.95,2.65,3.57,5.56,4.85,8.59,.04,.04,.08,.12,.08,.17,2.32,5.43,3.61,11.45,3.61,17.75,0,.91-.04,1.78-.08,2.65-.66,7.42-2.57,14.85-6.39,20.82-.12-.08-.29-.17-.04,.04-8,13.27-22.56,22.15-39.15,22.15l-37.7,.12c-3.32,0-6.47,1.58-8.46,4.27-1.37,1.82-2.07,4.06-2.07,6.3,0,.91,.12,1.87,.37,2.82l16.38,58.81h0c1.25,4.79,5.57,8.13,10.51,8.13h31.17c36.83,0,66.81-29.94,66.81-66.81,0-11.51-2.93-22.36-8.1-31.82-.18-.33-.67-.28-.79,.08Z"/><path fill="#5b26cf" d="M81.85,79.5H26.69c-5.49,0-10.3-3.71-11.69-9.01L.42,15.18c-.97-3.66-.19-7.47,2.11-10.46C4.84,1.73,8.32,.01,12.1,.01h55.16c5.49,0,10.3,3.71,11.69,9.01l14.58,55.3c.97,3.65,.19,7.47-2.11,10.46-2.31,2.99-5.8,4.71-9.58,4.71Zm-2.08-6.75h39.4l-10-37.97H21.98l10,37.97Z"/><path fill="#5b26cf" d="M82.3,192.52H27.14c-5.49,0-10.3-3.71-11.69-9.01L.41,127.29c-.97-3.66-.19-7.47,2.11-10.46,2.31-2.99,5.79-4.71,9.57-4.71h55.16c5.49,0,10.3,3.71,11.69,9.01l15.04,56.21c.97,3.65,.19,7.47-2.11,10.46-2.31,2.99-5.8,4.71-9.58,4.71Zm-2.08-6.75h39.4l-10.01-38.93H22.42l10.01,38.93Z"/></svg><span>Buzzbite</span></div>
-          <div class="m-sec">Main</div>
-          <div class="m-item on">🔍 Discover</div>
-          <div class="m-item">📦 Gifting</div>
-          <div class="m-item">📋 Campaigns</div>
-          <div class="m-item">🔌 Payments</div>
-          <div class="m-sec">Insights</div>
-          <div class="m-item">📈 Revenue</div>
-          <div class="m-item">🏆 Reports</div>
-        </div>
-        <div class="m-main">
-          <div class="m-header">
-            <div class="m-title">Discover Creators</div>
-            <div class="m-search">🔍 &nbsp;Search by niche, community, market&hellip;</div>
-          </div>
-          <div class="m-chips">
-            <div class="m-chip on">All</div>
-            <div class="m-chip">Nano (1K&ndash;10K)</div>
-            <div class="m-chip">Micro (10K&ndash;200K)</div>
-            <div class="m-chip">Beauty</div>
-            <div class="m-chip">Black British</div>
-            <div class="m-chip">South Asian</div>
-          </div>
-          <div class="m-grid">
-            <div class="m-tile"><div class="mt-top"><div class="mt-av" style="background:rgba(244,82,43,0.15);">🎨</div><div><div class="mt-name">Amara O.</div><div class="mt-handle">@amaracreates &middot; 84K</div></div></div><div class="mt-bar"><span class="mt-lbl">Buzz Score</span><span class="mt-num">94</span></div><div class="mt-tags"><span class="mt-tag">BAME</span><span class="mt-tag">Beauty</span><span class="mt-tag">Nano</span></div><div class="mt-btn">Add to Campaign &rarr;</div></div>
-            <div class="m-tile"><div class="mt-top"><div class="mt-av" style="background:rgba(240,168,48,0.12);">✨</div><div><div class="mt-name">Kofi A.</div><div class="mt-handle">@kofiworld &middot; 145K</div></div></div><div class="mt-bar"><span class="mt-lbl">Buzz Score</span><span class="mt-num">96</span></div><div class="mt-tags"><span class="mt-tag">Black</span><span class="mt-tag">Grooming</span></div><div class="mt-btn">Add to Campaign &rarr;</div></div>
-            <div class="m-tile"><div class="mt-top"><div class="mt-av" style="background:rgba(0,204,255,0.1);">🎤</div><div><div class="mt-name">Priya M.</div><div class="mt-handle">@priyamstyle &middot; 210K</div></div></div><div class="mt-bar"><span class="mt-lbl">Buzz Score</span><span class="mt-num">88</span></div><div class="mt-tags"><span class="mt-tag">South Asian</span><span class="mt-tag">Skincare</span></div><div class="mt-btn">Add to Campaign &rarr;</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PILLARS -->
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="section-tag">Why Buzzbite</div>
-    <h2 class="section-title" style="max-width:480px;">Built different,<br>by design.</h2>
-    <div class="pillars-grid">
-      <div class="pillar p1">
-        <div class="pillar-icon">📊</div>
-        <h3>Outcome-First Measurement</h3>
-        <p>Every campaign produces CAC, ROAS, and LTV data &mdash; set at the brief stage. Not reach. Not impressions. The data that survives a board meeting.</p>
-        <div class="pillar-quote">Stop reporting you ran a campaign. Start proving it worked.</div>
-      </div>
-      <div class="pillar p2">
-        <div class="pillar-icon">⚙️</div>
-        <h3>Structured Workflow OS</h3>
-        <p>Gifting logistics, paid briefs, approvals, payments &mdash; one workflow, one source of truth. Brands that use Buzzbite once rarely go back to Google Docs.</p>
-        <div class="pillar-quote">The workflow is the product. Switching means starting from zero.</div>
-      </div>
-      <div class="pillar p3">
-        <div class="pillar-icon">🎯</div>
-        <h3>Equity-Aware Discovery</h3>
-        <p>Discovery from your ICP &mdash; not follower counts. Pricing adjusted for market pay gaps. Gifting is a pathway for emerging creators to build a verified track record.</p>
-        <div class="pillar-quote">Diverse creators aren&rsquo;t filtered out. They&rsquo;re surfaced first.</div>
-      </div>
-      <div class="pillar p4">
-        <div class="pillar-icon">🔄</div>
-        <h3>The Gifting Flywheel</h3>
-        <p>Seed product &rarr; track performance &rarr; graduate top nano-creators into paid micro briefs &rarr; attribute revenue &rarr; repeat. Every cycle the data compounds.</p>
-        <div class="pillar-quote">Your gifting history is your competitive data. It doesn&rsquo;t migrate.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MANAGED SERVICE -->
-<section class="section reveal" style="background:rgba(10,94,97,0.06);border-top:1px solid rgba(10,94,97,0.18);border-bottom:1px solid rgba(10,94,97,0.18);">
-  <div class="section-inner">
-    <div class="managed-inner">
-      <div>
-        <div class="section-tag">Managed Service</div>
-        <h2 class="section-title" style="font-size:clamp(30px,3.2vw,44px);">Need experts to run it for you?</h2>
-        <p style="font-size:15px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:28px;">Platform <em>and</em> people. Our team handles creator sourcing, gifting logistics, brief management, approvals, and revenue reporting &mdash; end to end.</p>
-        <a href="/managed-campaigns.html" class="btn-teal">Explore Managed Service &rarr;</a>
-      </div>
-      <div class="managed-cards">
-        <div class="mc"><h4>🚀 Campaign Kickoff <span class="mc-badge">Managed</span></h4><p>Brief to live campaign in 2 weeks. Creator sourcing, gifting, approvals &mdash; handled.</p></div>
-        <div class="mc"><h4>🔄 Always-On Programmes <span class="mc-badge">Managed</span></h4><p>Monthly briefing, nano&rarr;micro pipeline, continuous revenue attribution.</p></div>
-        <div class="mc"><h4>🌎 New Market Launch <span class="mc-badge">Consulting</span></h4><p>60&ndash;90 day activation for brands entering a new geography.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="section-tag">vs. The Alternatives</div>
-    <h2 class="section-title" style="max-width:480px;">Different supply. Different metrics. Different market.</h2>
-    <div class="cmp-table">
-      <div class="cmp-head"><span>Feature</span><span>Grin / Upfluence</span><span class="bb">Buzzbite</span></div>
-      <div class="cmp-row"><span>Nano &amp; micro-creator focus (1K&ndash;200K)</span><span class="cx">&#x2715;</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Gifting &amp; product seeding workflow</span><span class="cx">&#x2715;</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Revenue attribution (CAC, ROAS, LTV)</span><span class="cx">&#x2715;</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Equity-aware discovery &amp; pricing</span><span class="cx">&#x2715;</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Multi-market creator management</span><span class="cp">Partial</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Campaign management &amp; approvals</span><span class="ck">&#x2713;</span><span class="ck">&#x2713;</span></div>
-      <div class="cmp-row"><span>Built specifically for DTC beauty brands</span><span class="cx">&#x2715;</span><span class="ck">&#x2713;</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="section reveal" id="pricing">
-  <div class="section-inner">
-    <div class="section-tag">Pricing</div>
-    <h2 class="section-title">Simple, honest pricing.</h2>
-    <p class="section-subtitle">14-day free trial on all plans. No long contracts.</p>
-    <div class="price-row">
-      <div class="price-box">
-        <div class="pb-name">Starter</div>
-        <div class="pb-price">&pound;499</div>
-        <div class="pb-period">per month, billed annually</div>
-        <ul class="pb-feats">
-          <li>Up to 3 active campaigns</li>
-          <li>20K creator network access</li>
-          <li>Nano &amp; micro discovery</li>
-          <li>Gifting campaign management</li>
-          <li>Basic revenue reporting</li>
-        </ul>
-        <a href="https://app.buzzbite.io/" class="pb-btn">Start free trial</a>
-      </div>
-      <div class="price-box hot">
-        <div class="pb-badge">Most Popular</div>
-        <div class="pb-name">Growth</div>
-        <div class="pb-price">&pound;999</div>
-        <div class="pb-period">per month, billed annually</div>
-        <ul class="pb-feats">
-          <li>Unlimited campaigns</li>
-          <li>Full network (50K+)</li>
-          <li>CAC, ROAS &amp; LTV attribution</li>
-          <li>Multi-market management</li>
-          <li>Gifting + paid brief workflows</li>
-          <li>Priority support</li>
-        </ul>
-        <a href="https://app.buzzbite.io/" class="pb-btn">Start free trial</a>
-      </div>
-      <div class="price-box">
-        <div class="pb-name">Enterprise</div>
-        <div class="pb-price">Custom</div>
-        <div class="pb-period">tailored to your team</div>
-        <ul class="pb-feats">
-          <li>Everything in Growth</li>
-          <li>Dedicated account manager</li>
-          <li>API integrations</li>
-          <li>White-label reporting</li>
-          <li>Managed service add-on</li>
-        </ul>
-        <a href="https://app.buzzbite.io/" class="pb-btn">Talk to us</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="section reveal">
-  <div class="section-inner">
-    <div class="section-tag">In Their Words</div>
-    <h2 class="section-title">DTC brands doing it right.</h2>
-    <div class="testi-row">
-      <div class="testi">
-        <div class="testi-txt">&ldquo;Our CFO was about to cut the creator budget. Buzzbite gave us the CAC data to prove the channel worked &mdash; and we increased the budget at the next review.&rdquo;</div>
-        <div class="testi-author"><div class="tav" style="background:rgba(91,38,207,0.15);">👤</div><div><div class="t-name">Sophie K.</div><div class="t-role">Head of Marketing, Beauty DTC</div></div></div>
-      </div>
-      <div class="testi">
-        <div class="testi-txt">&ldquo;We were managing 40+ creators in spreadsheets. Buzzbite&rsquo;s gifting workflow saved two days a month in admin &mdash; and we could finally see which seeding campaigns were converting.&rdquo;</div>
-        <div class="testi-author"><div class="tav" style="background:rgba(10,94,97,0.2);">👤</div><div><div class="t-name">Marcus D.</div><div class="t-role">Brand Partnerships, Skincare Brand</div></div></div>
-      </div>
-      <div class="testi">
-        <div class="testi-txt">&ldquo;Launching in the UK, we needed creators with genuine community trust. Buzzbite surfaced nano-creators we never would have found anywhere else.&rdquo;</div>
-        <div class="testi-author"><div class="tav" style="background:rgba(240,168,48,0.15);">👤</div><div><div class="t-name">Aisha M.</div><div class="t-role">Senior Brand Manager, Personal Care DTC</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div style="max-width:var(--max-w);margin:0 auto 100px;padding:0 var(--px);" class="reveal">
-  <div class="cta-box">
-    <div>
-      <h2>Ready to prove your creator spend works?</h2>
-      <p>Join DTC brands already running measurable, always-on creator programmes.</p>
-    </div>
-    <div class="cta-side">
-      <a href="https://app.buzzbite.io/" class="btn-white">Get Started</a>
-      <span class="cta-note">14-day free trial &middot; No credit card required</span>
+<div class="strip rule">
+  <div class="wrap">
+    <p class="note" style="max-width:260px">From the team behind influencer campaigns for</p>
+    <div class="brands">
+      <span>adidas</span><span>Old Spice</span><span>mastercard</span><span>FXTM</span><span>Head &amp; Shoulders</span><span>Ploom</span>
     </div>
   </div>
 </div>
 
-<div id="footer-placeholder"></div>
-<script>
-  const obs=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('visible');}),{threshold:0.08});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(!h||h==='#')return;const t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
-</script>
-<script src="/components.js" defer></script>
+<section class="paper">
+  <div class="wrap">
+    <h2 class="display h2-xl" style="max-width:900px;margin-bottom:48px">You know you should post. <span class="purple">You never get round to it.</span></h2>
+    <div class="grid-3">
+      <div class="card"><span class="big">March</span><p>The date of your last post, staring at every customer who checks you out.</p></div>
+      <div class="card"><span class="big">Five tools</span><p>One for ideas, one to design, one to write, one to schedule, one to remember it all.</p></div>
+      <div class="card"><span class="big">Off-brand</span><p>When you do post in a rush, it looks nothing like the rest of your business.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="display h2">Everything a social media manager does. Without the hiring.</h2>
+    </div>
+    <ol class="grid-5">
+      <li class="step"><b>01</b><strong>Learns your brand</strong><span>Your logo, colours, fonts, voice and what you sell. Set up once in minutes.</span></li>
+      <li class="step"><b>02</b><strong>Spots what's trending</strong><span>News, seasons and conversations your customers care about this week.</span></li>
+      <li class="step"><b>03</b><strong>Plans your month</strong><span>A calendar of posts on the days you choose, each one different.</span></li>
+      <li class="step"><b>04</b><strong>Makes the posts</strong><span>Photos, videos, carousels and captions for each platform, in your brand.</span></li>
+      <li class="step"><b>05</b><strong>Posts them</strong><span>On time, every time, to Instagram and LinkedIn.</span></li>
+    </ol>
+    <div class="band">
+      <p class="display">Your job: <span class="lime">approve.</span></p>
+      <p>Approve, ask for a change in plain words, or edit the text yourself. A minute a day, from your phone.</p>
+    </div>
+  </div>
+</section>
+
+<section id="makes">
+  <div class="wrap">
+    <div class="formats-head">
+      <div class="stack" style="max-width:700px">
+        <p class="eyebrow">What it makes</p>
+        <h2 class="display h2">Not templates. Posts that look like you made them.</h2>
+      </div>
+      <p>Every post follows your brand kit: your colours, your fonts, your logo, your voice.</p>
+    </div>
+    <div class="grid-4">
+      <figure class="format">
+        <div class="tile photo" style="background-image:url(/assets/img/office.webp)"><p class="line">Your next hire is <span class="lime">already here</span></p></div>
+        <figcaption>Photo posts</figcaption>
+      </figure>
+      <figure class="format">
+        <div class="tile photo" style="background-image:url(/assets/img/traffic.webp)">
+          <span class="chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>0:08</span>
+          <p class="line">The city never stops. <span class="violet">Neither do we.</span></p>
+        </div>
+        <figcaption>Videos and motion</figcaption>
+      </figure>
+      <figure class="format">
+        <div class="tile solid purple-tile">
+          <span class="chip" style="position:static;align-self:flex-end;background:rgba(255,255,255,.16)">1 / 6</span>
+          <p class="display" style="font-size:30px;line-height:1;color:#fff">5 things to check before you <span class="lime">sign a lease</span></p>
+          <span style="color:#DED4F5;font-size:13px;font-weight:600">Swipe →</span>
+        </div>
+        <figcaption>Carousels</figcaption>
+      </figure>
+      <figure class="format">
+        <div class="tile solid paper-tile">
+          <span class="display purple" style="font-size:84px;line-height:.9;letter-spacing:-0.04em">48h</span>
+          <p class="display" style="font-size:22px;line-height:1.05;font-weight:700;color:#17122A">from order to your door, anywhere in Lagos</p>
+        </div>
+        <figcaption>Graphics and stats</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:20px">Example posts for illustration.</p>
+  </div>
+</section>
+
+<section class="paper" id="who">
+  <div class="wrap">
+    <h2 class="display h2" style="max-width:820px;margin-bottom:40px">For people with a business to run.</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Founders and small businesses</h3><p>You're the marketing department, the sales team and the help desk. Buzzbite takes social off your list.</p></div>
+      <div class="card"><h3>Small marketing teams</h3><p>One or two people doing everything. Keep the feed full while you work on the campaigns that need you.</p></div>
+      <div class="card"><h3>Freelancers and agencies</h3><p>Run several brands from one place, each with its own brand kit, calendar and accounts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="purple-bg" style="padding:96px 0">
+  <div class="wrap grid-2">
+    <div class="stack" style="gap:18px">
+      <p class="eyebrow" style="color:#DED4F5">Influencer marketing</p>
+      <h2 class="display" style="font-size:clamp(34px,4vw,52px);line-height:1.02">Need creators too? We still do that.</h2>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#EEE8FB;max-width:520px">The Buzzbite team has run influencer campaigns for global brands. We find the right creators, run the campaign and report on it.</p>
+      <a class="btn btn-white" href="/influencer-marketing" style="align-self:flex-start">See influencer marketing</a>
+    </div>
+    <div class="mosaic" aria-hidden="true">
+      <div style="background-image:url(/assets/img/crowd.webp)"></div>
+      <div style="background:#D6FF4F;color:#0C0A14"><strong>Creators who fit your brand</strong></div>
+      <div style="background:#17122A;color:#F4F1FF"><strong>Campaigns run for you</strong></div>
+      <div style="background-image:url(/assets/img/airport.webp)"></div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" style="padding:140px 0 120px">
+  <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px">
+    <img src="/assets/icon-white.png" alt="" width="64" height="58" style="width:64px;height:auto">
+    <h2 class="display" style="font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-0.035em;max-width:900px">Put your social media <span class="violet">on autopilot.</span></h2>
+    <p class="lede">We're opening Buzzbite to a small group first. Join the waitlist and we'll set up your brand with you.</p>
+    <form class="inline-form" id="footer-waitlist" data-kind="waitlist" novalidate style="justify-content:center;width:100%">
+      <label class="sr-only" for="footer-email">Work email</label>
+      <input class="done-hide" id="footer-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-lime done-hide" type="submit">Join the waitlist</button>
+      <p class="form-msg" role="status" tabindex="-1" style="width:100%"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/assets/wordmark-white.png" alt="Buzzbite" width="112" height="22">
+    <nav aria-label="Footer">
+      <a href="/influencer-marketing">Influencer marketing</a>
+      <a href="/blog.html">Blog</a>
+      <a href="#waitlist">Waitlist</a>
+      <a href="https://app.buzzbite.io">Sign in</a>
+    </nav>
+    <span>© 2026 Buzzbite</span>
+  </div>
+</footer>
 </body>
 </html>
