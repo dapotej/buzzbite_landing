@@ -1,7 +1,7 @@
 # Buzzbite website
 
 Marketing site for [Buzzbite](https://buzzbite.io): social media on autopilot, plus Buzzbite's influencer marketing service.
-Static HTML and CSS, no build step. Hosted on Vercel.
+Static HTML and CSS, no build step. Hosted on Cloudflare Pages (`_redirects`, `_headers`); `vercel.json` does the same on Vercel.
 
 | Page | File |
 |---|---|
