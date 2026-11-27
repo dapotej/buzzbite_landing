@@ -1,2 +1,11 @@
+# Pages: always check for a fresh copy, so updates show straight away.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images, logos and styles can be kept for a week.
 /assets/*
   Cache-Control: public, max-age=604800
+/site.css
+  Cache-Control: public, max-age=3600
+/site.js
+  Cache-Control: public, max-age=3600
