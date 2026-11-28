@@ -32,7 +32,10 @@
     <a href="#who">Who it's for</a>
     <a href="/influencer-marketing">Influencer marketing</a>
   </nav>
-  <a class="btn btn-lime btn-sm" href="#waitlist">Join the waitlist</a>
+  <div style="display:flex;gap:16px;align-items:center">
+    <a class="nav-signin" href="https://app.buzzbite.io/login">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://app.buzzbite.io/signup">Start free trial</a>
+  </div>
 </header>
 
 <main id="main">
@@ -42,14 +45,11 @@
       <span class="pill"><span class="dot" aria-hidden="true"></span>Your AI social media manager</span>
       <h1 class="display h1">Your social media. <span class="violet">Taken care of.</span></h1>
       <p class="lede">Buzzbite learns your business, plans your month, makes on-brand posts (photos, videos, carousels and captions) and publishes them. From content ideas to published posts. All you do is approve.</p>
-      <form class="inline-form" id="hero-waitlist" data-kind="waitlist" novalidate>
-        <label class="sr-only" for="hero-email">Work email</label>
-        <input class="done-hide" id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-lime done-hide" type="submit">Join the waitlist</button>
-        <p class="form-msg" role="status" tabindex="-1"></p>
-      </form>
-      <p class="note">Early access opening soon. Instagram and LinkedIn today, more platforms on the way.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-lime" href="https://app.buzzbite.io/signup">Start your free trial</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="note">14 days free. No card needed. Instagram and LinkedIn today, more platforms on the way.</p>
     </div>
 
     <div class="collage" aria-hidden="true">
@@ -189,18 +189,16 @@
   </div>
 </section>
 
-<section id="waitlist" style="padding:140px 0 120px">
+<section id="start" style="padding:140px 0 120px">
+  <span id="waitlist" aria-hidden="true"></span>
   <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px">
     <img src="/assets/icon-white.png" alt="" width="64" height="58" style="width:64px;height:auto">
     <h2 class="display" style="font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-0.035em;max-width:900px">One less thing <span class="violet">to worry about.</span></h2>
-    <p class="lede">We're opening Buzzbite to a small group first. Join the waitlist and we'll set up your brand with you.</p>
-    <form class="inline-form" id="footer-waitlist" data-kind="waitlist" novalidate style="justify-content:center;width:100%">
-      <label class="sr-only" for="footer-email">Work email</label>
-      <input class="done-hide" id="footer-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-lime done-hide" type="submit">Join the waitlist</button>
-      <p class="form-msg" role="status" tabindex="-1" style="width:100%"></p>
-    </form>
+    <p class="lede">Set up your brand in minutes and approve your first posts today. 14 days free, no card needed.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a class="btn btn-lime" href="https://app.buzzbite.io/signup">Start your free trial</a>
+      <a class="btn btn-ghost" href="https://app.buzzbite.io/login">Sign in</a>
+    </div>
   </div>
 </section>
 </main>
@@ -211,7 +209,7 @@
     <nav aria-label="Footer">
       <a href="/influencer-marketing">Influencer marketing</a>
       <a href="/blog.html">Blog</a>
-      <a href="#waitlist">Waitlist</a>
+      <a href="https://app.buzzbite.io/signup">Start free trial</a>
       <a href="https://app.buzzbite.io">Sign in</a>
     </nav>
     <span>© 2026 Buzzbite</span>

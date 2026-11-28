@@ -224,3 +224,7 @@ footer nav a:hover { color: #fff; }
   .btn { transition: none; }
   .btn:hover { transform: none; }
 }
+
+.nav-signin { color: #CFC6EC; font-weight: 600; font-size: 15px; text-decoration: none; }
+.nav-signin:hover { color: #fff; }
+@media (max-width: 720px) { .nav-signin { display: none; } }
