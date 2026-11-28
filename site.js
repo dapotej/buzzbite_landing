@@ -56,3 +56,16 @@
     });
   });
 })();
+
+// Pricing: naira or US dollars. Visitors whose device is set to a Nigerian time zone see naira first,
+// matching how the app charges (naira through Paystack in Nigeria, dollars elsewhere).
+(function () {
+  var toggle = document.querySelector(".cur-toggle");
+  if (!toggle) return;
+  function show(cur) {
+    toggle.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cur === cur)); });
+    document.querySelectorAll(".price [data-usd]").forEach(function (el) { el.textContent = cur === "ngn" ? el.dataset.ngn : el.dataset.usd; });
+  }
+  toggle.addEventListener("click", function (e) { var b = e.target.closest("button[data-cur]"); if (b) show(b.dataset.cur); });
+  try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Lagos") show("ngn"); } catch (err) { /* keep dollars */ }
+})();

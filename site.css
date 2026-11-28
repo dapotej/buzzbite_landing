@@ -122,7 +122,7 @@ section { padding: 120px 0; }
 .strip { padding: 36px 0; border-bottom: 1px solid var(--ink-line); }
 .strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .brands { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 44px; font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--text-soft); letter-spacing: -0.01em; }
-.brands img { height: 28px; width: auto; filter: brightness(0) invert(.85); }
+.brands img { height: 30px; width: auto; max-width: 140px; object-fit: contain; filter: brightness(0) invert(.86); opacity: .95; }
 .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
 .wall div { height: 120px; border-radius: 20px; background: #fff; border: 1px solid var(--paper-line); display: grid; place-items: center; padding: 0 16px; text-align: center; font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--text-dark); }
 
@@ -228,3 +228,25 @@ footer nav a:hover { color: #fff; }
 .nav-signin { color: #CFC6EC; font-weight: 600; font-size: 15px; text-decoration: none; }
 .nav-signin:hover { color: #fff; }
 @media (max-width: 720px) { .nav-signin { display: none; } }
+
+/* Pricing */
+.pricing-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+.cur-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ink-2); border: 1px solid var(--ink-edge); }
+.cur-toggle button { border: 0; background: transparent; color: var(--text-soft); font: 600 15px var(--body); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.cur-toggle button[aria-pressed="true"] { background: #F4F1FF; color: var(--ink); }
+.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.price-card { position: relative; background: var(--ink-2); border: 1px solid var(--ink-edge); border-radius: 26px; padding: 30px 28px; display: flex; flex-direction: column; gap: 16px; }
+.price-card.featured { border: 2px solid var(--lime); background: linear-gradient(180deg, #1F1638 0%, var(--ink-2) 60%); }
+.price-flag { position: absolute; top: -14px; left: 28px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
+.price-card h3 { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.price-blurb { margin: -6px 0 0; color: var(--text-soft); font-size: 15px; line-height: 1.45; min-height: 44px; }
+.price { margin: 6px 0 2px; font-family: var(--display); font-size: 54px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.price small { font-family: var(--body); font-size: 16px; font-weight: 500; color: var(--text-dim); letter-spacing: 0; margin-left: 4px; }
+.price-card .btn { justify-content: center; }
+.price-card ul { list-style: none; margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid var(--ink-line); display: grid; gap: 12px; }
+.price-card li { display: flex; gap: 10px; align-items: flex-start; color: #E9E4FA; font-size: 15.5px; line-height: 1.35; }
+.price-card li svg { flex: none; color: var(--lime); margin-top: 1px; }
+@media (max-width: 900px) { .price-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; } .price-blurb { min-height: 0; } }
+
+.wall img { max-height: 54px; max-width: 72%; width: auto; height: auto; object-fit: contain; }
+.brands .brand-word { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: #DBD7E2; }
