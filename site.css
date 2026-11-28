@@ -250,3 +250,26 @@ footer nav a:hover { color: #fff; }
 
 .wall img { max-height: 54px; max-width: 72%; width: auto; height: auto; object-fit: contain; }
 .brands .brand-word { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: #DBD7E2; }
+
+/* Problem cards: longer labels */
+.card .big.big-sm { font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; }
+
+/* Brand logos in the influencer section: a grid on wide screens, scrolling on phones */
+.campaign-logos { display: grid; gap: 14px; margin: 6px 0 8px; }
+.marquee { overflow: hidden; }
+.marquee-set { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
+.marquee-set + .marquee-set { display: none; }
+.marquee img { height: 30px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(1); }
+.marquee .brand-word { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: #fff; }
+@keyframes bb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 720px) {
+  .marquee { margin: 0 -16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: bb-marquee 22s linear infinite; }
+  .marquee-set, .marquee-set + .marquee-set { display: flex; flex-wrap: nowrap; gap: 44px; padding-right: 44px; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .marquee { margin: 0; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; display: block; }
+  .marquee-set { flex-wrap: wrap; gap: 18px 30px; padding: 0; }
+  .marquee-set + .marquee-set { display: none; }
+}
