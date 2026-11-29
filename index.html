@@ -258,5 +258,19 @@
     <span>© 2026 Buzzbite</span>
   </div>
 </footer>
+<script>
+/* Promo links (buzzbite.io/?code=SPRING30): remember the code for 30 days and carry it to sign-up. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("code"), k = "bb_code";
+    if (q && /^[A-Za-z0-9_-]{2,40}$/.test(q)) localStorage.setItem(k, JSON.stringify({ c: q.toUpperCase(), t: Date.now() }));
+    var s = JSON.parse(localStorage.getItem(k) || "null");
+    if (!s || Date.now() - s.t > 30 * 864e5) return;
+    document.querySelectorAll('a[href^="https://app.buzzbite.io/signup"]').forEach(function (a) {
+      var u = new URL(a.href); u.searchParams.set("code", s.c); a.href = u.toString();
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
