@@ -1,0 +1,32 @@
+/* Terms and Privacy: a dark header like the rest of the site, then easy-to-read text on paper. */
+.legal-wrap { max-width: 820px; }
+.legal-head { padding: 56px 0 48px; border-bottom: 1px solid var(--ink-line); }
+.legal-head h1 { margin: 12px 0 10px; font-size: clamp(40px, 6vw, 64px); line-height: 1; letter-spacing: -.03em; color: #fff; }
+.legal-meta { margin: 0; color: var(--text-dim); font-size: 15px; }
+.legal { background: var(--ink); }
+.legal-body { background: var(--paper); color: var(--text-mid); border-radius: 24px; margin-top: 40px; margin-bottom: 56px; padding: 44px 48px; font-size: 16.5px; line-height: 1.7; }
+.legal-body h2 { font-family: var(--display); color: var(--text-dark); font-size: 26px; letter-spacing: -.02em; line-height: 1.2; margin: 44px 0 12px; scroll-margin-top: 24px; }
+.legal-body h3 { color: var(--text-dark); font-size: 17px; margin: 22px 0 6px; }
+.legal-body p { margin: 0 0 14px; }
+.legal-body ul { margin: 0 0 16px; padding-left: 22px; }
+.legal-body li { margin: 0 0 8px; }
+.legal-body strong { color: var(--text-dark); }
+.legal-body a { color: var(--purple); text-underline-offset: 3px; }
+.legal-lede { font-size: 18px; color: var(--text-dark); }
+.legal-summary { background: #fff; border: 1px solid var(--paper-line); border-radius: 16px; padding: 22px 26px 8px; margin: 26px 0; }
+.legal-summary h2 { margin-top: 0; font-size: 20px; }
+.legal-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 26px 0 8px; padding: 18px 22px; border: 1px solid var(--paper-line); border-radius: 16px; background: #fff; font-size: 15px; }
+.legal-toc a { color: var(--text-mid); text-decoration: none; }
+.legal-toc a:hover { color: var(--purple); }
+.legal-table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 15px; background: #fff; border-radius: 12px; overflow: hidden; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--paper-line); }
+.legal-table th { background: var(--lilac); color: var(--text-dark); font-weight: 700; }
+.legal-table tr:last-child td { border-bottom: 0; }
+.legal-company { margin-top: 28px !important; font-size: 14px; color: var(--text-dim); }
+@media (max-width: 640px) {
+  .legal-head { padding: 36px 0 32px; }
+  .legal-body { padding: 28px 20px; border-radius: 18px; margin-top: 24px; font-size: 16px; }
+  .legal-toc { grid-template-columns: 1fr; }
+  .legal-table { font-size: 14px; }
+  .legal-table th, .legal-table td { padding: 9px 10px; }
+}
