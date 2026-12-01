@@ -40,22 +40,50 @@
     ".bb-consent p{margin:0 0 14px}.bb-consent a{color:#D6FF4F}" +
     ".bb-consent-row{display:flex;gap:10px;flex-wrap:wrap}" +
     ".bb-consent button{flex:1 1 140px;border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #3A2C66;background:transparent;color:#F4F1FF}" +
-    ".bb-consent button.yes{background:#D6FF4F;border-color:#D6FF4F;color:#0C0A14}";
+    ".bb-consent button.yes{background:#D6FF4F;border-color:#D6FF4F;color:#0C0A14}" +
+    ".bb-pref{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid #3A2C66}" +
+    ".bb-pref:last-of-type{margin-bottom:14px}.bb-pref strong{display:block}.bb-pref span{font-size:13px;opacity:.75}" +
+    ".bb-pref input{appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:#3A2C66;position:relative;cursor:pointer;margin-top:2px;transition:background .15s}" +
+    ".bb-pref input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#F4F1FF;transition:transform .15s}" +
+    ".bb-pref input:checked{background:#D6FF4F}.bb-pref input:checked::after{transform:translateX(18px);background:#0C0A14}" +
+    ".bb-pref input:disabled{opacity:.55;cursor:default}";
 
-  function showBanner() {
-    if (document.querySelector(".bb-consent")) return;
-    var style = document.createElement("style");
-    style.textContent = css;
-    document.head.appendChild(style);
+  function decide(v, box) {
+    save(v);
+    box.remove();
+    if (v === "yes") loadPixel();
+    else if (window.oaiq) window.oaiq("consent", false);
+  }
+
+  function showBanner(openPrefs) {
+    var old = document.querySelector(".bb-consent");
+    if (old) old.remove();
+    if (!document.getElementById("bb-consent-css")) {
+      var style = document.createElement("style");
+      style.id = "bb-consent-css";
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
     var box = document.createElement("div");
     box.className = "bb-consent";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Cookie choices");
-    box.innerHTML = '<p>We use a marketing cookie to see whether our ads (including ads in ChatGPT) bring people to Buzzbite. It’s off unless you say yes. <a href="/privacy#cookies">More in our Privacy Policy</a>.</p>' +
-      '<div class="bb-consent-row"><button type="button" class="no">No thanks</button><button type="button" class="yes">Accept</button></div>';
     document.body.appendChild(box);
-    box.querySelector(".yes").addEventListener("click", function () { save("yes"); box.remove(); loadPixel(); });
-    box.querySelector(".no").addEventListener("click", function () { save("no"); box.remove(); if (window.oaiq) window.oaiq("consent", false); });
+    function main() {
+      box.innerHTML = '<p>We use a marketing cookie to see whether our ads bring people to Buzzbite. It\u2019s off unless you say yes. <a href="/privacy#cookies">More in our Privacy Policy</a>.</p>' +
+        '<div class="bb-consent-row"><button type="button" class="prefs">Preferences</button><button type="button" class="yes">Accept</button></div>';
+      box.querySelector(".yes").addEventListener("click", function () { decide("yes", box); });
+      box.querySelector(".prefs").addEventListener("click", prefs);
+    }
+    function prefs() {
+      box.innerHTML = '<p><strong>Cookie preferences</strong></p>' +
+        '<label class="bb-pref"><div><strong>Essential</strong><span>Keep you signed in and remember your choices. Always on.</span></div><input type="checkbox" checked disabled></label>' +
+        '<label class="bb-pref"><div><strong>Marketing</strong><span>Helps us see which of our ads bring people to Buzzbite.</span></div><input type="checkbox" class="mk"' + (read() === "yes" ? " checked" : "") + '></label>' +
+        '<div class="bb-consent-row"><button type="button" class="save">Save choices</button><button type="button" class="yes">Accept all</button></div>';
+      box.querySelector(".yes").addEventListener("click", function () { decide("yes", box); });
+      box.querySelector(".save").addEventListener("click", function () { decide(box.querySelector(".mk").checked ? "yes" : "no", box); });
+    }
+    if (openPrefs) prefs(); else main();
   }
 
   // "Cookie settings" links reopen the banner.
@@ -63,7 +91,7 @@
     var t = e.target.closest && e.target.closest("[data-cookie-settings]");
     if (!t) return;
     e.preventDefault();
-    showBanner();
+    showBanner(true);
   });
 
   function start() {
