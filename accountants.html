@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free social media for accountants until 31 January · Buzzbite</title>
-<meta name="description" content="For 20 UK accounting practices: Buzzbite runs your social media free until 31 January, then it's half price for life. Posts in your brand, approved by you.">
+<title>Social media for accountants, done for you · Buzzbite</title>
+<meta name="description" content="Buzzbite is the AI social media manager for accounting practices. It learns your brand, plans your posts, makes carousels, videos and graphics, and publishes them. You just approve.">
 <link rel="canonical" href="https://buzzbite.io/accountants">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://buzzbite.io/accountants">
-<meta property="og:title" content="Your Self Assessment season's social media. On us.">
-<meta property="og:description" content="For 20 UK accounting practices: free until 31 January, then half price for life.">
+<meta property="og:title" content="Your practice, posting every week. Without writing a word.">
+<meta property="og:description" content="The AI social media manager for accounting practices. Get 3 posts made for your practice, free.">
 <meta property="og:image" content="https://buzzbite.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C0A14">
@@ -19,9 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/site.css?v=20261207b">
-<link rel="stylesheet" href="/accountants.css?v=20261207">
+<link rel="stylesheet" href="/accountants.css?v=20261207c">
 <script src="/site.js?v=20261207" defer></script>
 <script src="/consent.js?v=20261201b" defer></script>
+<script src="/reels.js?v=20261207b" defer></script>
 </head>
 <body class="acc">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,196 +30,211 @@
 <header class="wrap nav">
   <a class="brand" href="/" aria-label="Buzzbite home"><img src="/assets/wordmark-white.png?v=2" alt="Buzzbite" width="143" height="28"></a>
   <nav class="nav-links" aria-label="Main">
-    <a href="#january">Your January</a>
-    <a href="#how">How the offer works</a>
-    <a href="#compare">Compare</a>
+    <a href="#how">How it works</a>
+    <a href="#makes">What it makes</a>
+    <a href="#founding">Founding practices</a>
     <a href="#faq">Questions</a>
   </nav>
-  <a class="btn btn-lime btn-sm" href="#claim">Claim a place</a>
+  <a class="btn btn-lime btn-sm" href="#free-posts">Get 3 free posts</a>
 </header>
 
 <main id="main">
 
-<!-- 1. The offer, as an invoice -->
+<!-- 1. What Buzzbite does, for a practice -->
 <section class="acc-hero">
   <div class="wrap acc-hero-grid">
     <div class="acc-hero-copy">
-      <p class="acc-kicker"><span class="dot" aria-hidden="true"></span>For UK accounting practices · 20 founding places</p>
-      <h1 class="display acc-h1">Your Self Assessment season's social media. <span class="lime">On us.</span></h1>
-      <p class="acc-lede">We'll build your brand, plan your posts and publish them until <strong>31&nbsp;January, free</strong>. If you want to keep going after that, it's <strong>half price for as long as you stay</strong>.</p>
-      <div class="acc-cta">
-        <a class="btn btn-lime" href="#claim">Claim a founding place</a>
-        <a class="btn btn-ghost" href="#january">See your January</a>
-      </div>
-      <ul class="acc-ticks" role="list">
-        <li>No card needed</li>
-        <li>Nothing posts without your OK</li>
-        <li>Walk away any time</li>
-      </ul>
-    </div>
+      <p class="acc-kicker"><span class="dot" aria-hidden="true"></span>For accountants and bookkeepers</p>
+      <h1 class="display acc-h1">Your practice, posting every week. <span class="lime">Without writing a word.</span></h1>
+      <p class="acc-lede">Buzzbite is your AI social media manager. It learns your brand from your website, plans posts around the tax year and your clients' questions, makes the carousels, videos and graphics, and publishes them to LinkedIn, Instagram and TikTok. <strong>You just approve.</strong></p>
 
-    <div class="invoice-wrap">
-      <article class="invoice" aria-label="What a founding practice pays">
-        <header class="inv-head">
-          <img src="/assets/wordmark.png?v=2" alt="Buzzbite" width="110" height="22">
-          <div><span>Founding practice</span><strong>No. 01–20</strong></div>
-        </header>
-        <p class="inv-to">For: <strong>Your practice</strong></p>
-        <table class="inv-lines">
-          <tbody>
-            <tr><td>Brand kit built from your website<small>logo, colours, fonts, tone of voice</small></td><td>£0.00</td></tr>
-            <tr><td>Setup call with the founder<small>20 minutes, at a time that suits you</small></td><td>£0.00</td></tr>
-            <tr><td>Your posts until 31 January<small>planned, designed and published</small></td><td>£0.00</td></tr>
-          </tbody>
-        </table>
-        <div class="inv-total"><span>Due today</span><strong>£0.00</strong></div>
-        <div class="inv-after">
-          <span>From 1 February, only if you stay</span>
-          <p><s>£79</s> <strong>£39.50</strong>/month, Growth plan, <em>locked for life</em></p>
+      <form class="hero-form" id="free-posts" data-kind="waitlist" data-thanks="Thanks. We'll email you 3 posts made for your practice within 2 working days." novalidate>
+        <p class="hero-form-title done-hide">See it with your own practice first. We'll make 3 posts in your brand, free.</p>
+        <div class="hero-form-row done-hide">
+          <label class="sr-only" for="hf-site">Practice website</label>
+          <input id="hf-site" name="handle" type="text" inputmode="url" placeholder="yourpractice.co.uk">
+          <label class="sr-only" for="hf-email">Work email</label>
+          <input id="hf-email" name="email" type="email" autocomplete="email" placeholder="Work email" required>
+          <button class="btn btn-lime" type="submit">Get my 3 free posts</button>
         </div>
-        <span class="inv-stamp" aria-hidden="true">Paid by<br>Buzzbite</span>
-      </article>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="hero-form-fine done-hide">No card, no obligation. Or <a href="https://app.buzzbite.io/signup">start a 14-day free trial</a> and make them yourself.</p>
+        <p class="form-msg" role="status" tabindex="-1"></p>
+      </form>
+    </div>
+
+    <!-- website -> brand kit -> post, ready to approve -->
+    <div class="flow" aria-hidden="true">
+      <div class="flow-site">
+        <span class="flow-step">1</span>
+        <div class="url"><i></i>harperlowe.co.uk</div>
+        <p>Reading your website…</p>
+      </div>
+      <div class="flow-kit">
+        <span class="flow-step">2</span>
+        <strong>Your brand kit</strong>
+        <div class="kit-row">
+          <span class="kit-logo">HL</span>
+          <span class="sw" style="background:#12355B"></span><span class="sw" style="background:#E8B04B"></span><span class="sw" style="background:#F4EFE3"></span>
+          <span class="kit-font">Aa</span>
+        </div>
+        <p>Voice: <em>friendly, plain English, no jargon</em></p>
+      </div>
+      <div class="flow-phone">
+        <span class="flow-step">3</span>
+        <div class="fp-top"><span>Tuesday · 08:30</span><span>To review</span></div>
+        <div class="fp-post">
+          <span class="pg">1 / 6</span>
+          <strong>Making Tax Digital: <em>what changes for you in April</em></strong>
+          <span class="sw-hint">Swipe &rarr;</span>
+        </div>
+        <p class="fp-cap">From April 2027, sole traders and landlords earning over £30,000 join Making Tax Digital. Here's what changes.</p>
+        <div class="fp-actions"><span>Approve</span><span>Change</span></div>
+      </div>
+      <div class="flow-toast"><span class="tick"></span>Scheduled for LinkedIn and Instagram</div>
     </div>
   </div>
 </section>
 
-<!-- 2. Live countdown -->
-<div class="acc-countdown" id="countdown">
+<!-- 2. The problem -->
+<section class="acc-paper acc-problem">
   <div class="wrap">
-    <p><strong>31 January 2027</strong> · Self Assessment deadline</p>
-    <p class="cd-num"><span id="cd-days">Weeks</span> <span id="cd-label">to go</span></p>
-    <p>Your clients need reminding now. <a href="#claim">Get your posts going &rarr;</a></p>
-  </div>
-</div>
-
-<!-- 3. The January calendar -->
-<section class="acc-paper" id="january">
-  <div class="wrap">
-    <div class="acc-split">
-      <div class="acc-split-copy">
-        <p class="eyebrow">Your January</p>
-        <h2 class="display acc-h2">This goes out while you're filing returns.</h2>
-        <p>Three posts a week, planned around the deadline your clients forget and the questions they keep asking. Each one is in your brand and waits for your OK.</p>
-        <p>You approve from your phone in a minute. Or don't, and nothing goes out.</p>
-        <ul class="legend" role="list">
-          <li><i class="k-deadline"></i>Deadline reminders</li>
-          <li><i class="k-explain"></i>Explainers and tips</li>
-          <li><i class="k-people"></i>Your team and your practice</li>
-        </ul>
-      </div>
-      <div class="cal-card" aria-label="An example posting plan for January 2027">
-        <div class="cal-card-head"><strong>January 2027</strong><span>12 posts planned</span></div>
-        <div class="cal-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <ol class="cal-month" role="list">
-          <li class="off"></li><li class="off"></li><li class="off"></li><li class="off"></li>
-          <li><b>1</b></li><li><b>2</b></li><li><b>3</b></li>
-          <li><b>4</b><span class="k-deadline">4 weeks to go</span></li><li><b>5</b></li><li><b>6</b><span class="k-explain">MTD explained</span></li><li><b>7</b></li><li><b>8</b><span class="k-people">Meet the team</span></li><li><b>9</b></li><li><b>10</b></li>
-          <li><b>11</b><span class="k-deadline">Records checklist</span></li><li><b>12</b></li><li><b>13</b><span class="k-explain">£100 penalty</span></li><li><b>14</b></li><li><b>15</b><span class="k-people">Client win</span></li><li><b>16</b></li><li><b>17</b></li>
-          <li><b>18</b><span class="k-deadline">2 weeks to go</span></li><li><b>19</b></li><li><b>20</b><span class="k-explain">Payments on account</span></li><li><b>21</b></li><li><b>22</b><span class="k-people">Behind the scenes</span></li><li><b>23</b></li><li><b>24</b></li>
-          <li><b>25</b><span class="k-deadline">Last week!</span></li><li><b>26</b></li><li><b>27</b><span class="k-explain">Myth-buster</span></li><li><b>28</b></li><li><b>29</b><span class="k-deadline">Final call</span></li><li><b>30</b></li><li class="due"><b>31</b><span>Deadline</span></li>
-        </ol>
-      </div>
+    <h2 class="display acc-h2">Clients look you up before they call. <span class="purple">A quiet feed says you're not taking on work.</span></h2>
+    <div class="problems">
+      <div><strong>"Last post: months ago"</strong><p>You meant to keep it going. Then client work won, as it always does.</p></div>
+      <div><strong>Busy season stops everything</strong><p>Just when clients most need reminders, you have the least time to write them.</p></div>
+      <div><strong>Content packs sound like everyone</strong><p>Generic posts shared with hundreds of firms don't look or sound like your practice.</p></div>
     </div>
-
-    <p class="eyebrow" style="margin-top:88px">Three of those posts, as your clients would see them</p>
-    <div class="feed">
-      <article class="li-post">
-        <header><span class="av">HL</span><div><strong>Harper &amp; Lowe Accountants</strong><small>Chartered accountants · 4 Jan</small></div></header>
-        <p>4 weeks until the Self Assessment deadline. Send us your records this month and we'll file in good time. Leave it to the last weekend and so does everyone else.</p>
-        <div class="li-img img-countdown"><span>Self Assessment</span><strong>4 weeks<br>to go.</strong><em>31 January</em></div>
-      </article>
-      <article class="li-post">
-        <header><span class="av">HL</span><div><strong>Harper &amp; Lowe Accountants</strong><small>Chartered accountants · 6 Jan</small></div></header>
-        <p>From April 2027, sole traders and landlords with qualifying income over £30,000 join Making Tax Digital for Income Tax. Here's what changes, in six slides.</p>
-        <div class="li-img img-mtd"><span class="pg">1 / 6</span><strong>Making Tax Digital: <em>what changes for you in April</em></strong><span>Swipe &rarr;</span></div>
-      </article>
-      <article class="li-post">
-        <header><span class="av">HL</span><div><strong>Harper &amp; Lowe Accountants</strong><small>Chartered accountants · 13 Jan</small></div></header>
-        <p>The penalty for a late Self Assessment return is £100, even if you owe no tax. Two minutes now saves you the fine. We're here if you need us.</p>
-        <div class="li-img img-stat"><strong>£100</strong><span>The penalty for a late return. Even if you owe no tax.</span></div>
-      </article>
-    </div>
-    <p class="note acc-note">Harper &amp; Lowe is a made-up practice. Your posts use your own logo, colours, fonts and photos.</p>
   </div>
 </section>
 
-<!-- 4. How the offer works -->
+<!-- 3. How it works -->
 <section class="acc-dark" id="how">
   <div class="wrap">
-    <p class="eyebrow">How the offer works</p>
-    <h2 class="display acc-h2">Four steps. One of them is yours.</h2>
-    <ol class="timeline" role="list">
-      <li><span class="when">Today</span><strong>Claim your place</strong><p>Two minutes: your name, your practice and your website.</p></li>
-      <li><span class="when">Within 2 working days</span><strong>We build it for you</strong><p>Your brand kit and your first posts, ready to show you on a 20-minute call.</p></li>
-      <li class="you"><span class="when">Until 31 January</span><strong>You approve. It posts.</strong><p>Your posts go out on schedule to LinkedIn or Instagram. Free.</p></li>
-      <li><span class="when">1 February</span><strong>Stay or go</strong><p>Keep Growth at £39.50 a month for as long as you stay, or walk away. No card was ever taken.</p></li>
+    <p class="eyebrow">How it works</p>
+    <h2 class="display acc-h2">A social media manager for your practice. Without the hire.</h2>
+    <ol class="steps4" role="list">
+      <li><b>01</b><strong>Learns your practice</strong><p>Add your website. Buzzbite picks up your logo, colours, fonts, services and the way you write.</p></li>
+      <li><b>02</b><strong>Plans your month</strong><p>A calendar of posts on the days you choose, built around tax dates, rule changes and what your clients ask.</p></li>
+      <li><b>03</b><strong>Makes every post</strong><p>Carousels, short videos, explainers, graphics and captions, all in your brand.</p></li>
+      <li class="you"><b>04</b><strong>You approve. It publishes.</strong><p>Approve from your phone, or ask for a change in plain words. It goes out on time.</p></li>
     </ol>
+
+    <div class="topics">
+      <p class="topics-title">Never stuck for something to say. All year.</p>
+      <ul role="list">
+        <li>Self Assessment deadline</li><li>New tax year checklists</li><li>Making Tax Digital</li><li>Payments on account</li>
+        <li>Autumn Budget explained</li><li>Registering as self-employed</li><li>Year-end planning</li><li>Cash flow tips</li>
+        <li>VAT basics</li><li>Payroll and pensions</li><li>Myth-busters</li><li>Meet the team</li><li>Client wins</li><li>Practice news</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- 5. Compare -->
-<section class="acc-paper" id="compare">
+<!-- 4. What it makes -->
+<section class="acc-paper" id="makes">
   <div class="wrap">
-    <p class="eyebrow">Compare</p>
-    <h2 class="display acc-h2">The other ways to keep your feed going.</h2>
-    <div class="cmp-scroll">
-      <table class="cmp">
-        <thead><tr><th scope="col"></th><th scope="col">Monthly cost</th><th scope="col">In your brand</th><th scope="col">Keeps going in January</th><th scope="col">Your time</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Doing it yourself</th><td>Your evenings</td><td class="yes">Yes</td><td class="no">Rarely</td><td>Hours a month</td></tr>
-          <tr><th scope="row">Freelancer or agency</th><td>Often £300+</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Briefs and reviews</td></tr>
-          <tr><th scope="row">Generic content pack</th><td>Varies</td><td class="no">Shared with other firms</td><td class="yes">Yes</td><td>Editing to fit</td></tr>
-          <tr class="us"><th scope="row">Buzzbite, founding practice</th><td><strong>£0</strong> until 31 Jan, then <strong>£39.50</strong></td><td class="yes">Yes</td><td class="yes">Yes</td><td>A minute a day</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Promises -->
-<section class="acc-promise">
-  <div class="wrap">
-    <h2 class="display acc-h2">Our promises to founding practices.</h2>
-    <div class="promises">
-      <div><b>01</b><strong>Free until 31 January</strong><p>No card, no catch. If it isn't for you, you simply stop.</p></div>
-      <div><b>02</b><strong>Half price for life</strong><p>£39.50 a month instead of £79, for as long as you stay. Your price never goes up.</p></div>
-      <div><b>03</b><strong>You have the final say</strong><p>Nothing is published until you approve it. Change a figure, reword a line or bin it.</p></div>
-      <div><b>04</b><strong>60-day money back</strong><p>Not happy in your first 60 days of paying? We'll refund you in full.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. Why, and the form -->
-<section class="acc-dark" id="claim">
-  <div class="wrap acc-claim">
-    <div class="founder">
-      <p class="eyebrow">Why we're doing this</p>
-      <blockquote>
-        <p>Buzzbite is new, and we want it to be the best social media tool a UK practice can have. The fastest way there is to work closely with a small group of practices through their busiest month, and to learn from what they tell us.</p>
-        <p>So we're giving 20 practices January for free, and keeping the price low for good for anyone who stays. All we ask is honest feedback.</p>
-      </blockquote>
-      <p class="sig">Founder, Buzzbite</p>
-      <p class="places">20 founding places. Open until 31 January 2027 or until they're taken.</p>
-    </div>
-    <form class="form-card claim-card" id="founding-form" data-kind="waitlist" data-thanks="Thanks. We'll email you within one working day to book your setup call." novalidate>
-      <h3 class="display done-hide">Claim your founding place</h3>
-      <div class="done-hide stack" style="gap:12px">
-        <div class="row2">
-          <label>Your name<input name="name" type="text" autocomplete="name"></label>
-          <label>Practice name<input name="company" type="text" autocomplete="organization"></label>
-        </div>
-        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Practice website<input name="handle" type="text" inputmode="url" placeholder="https://"></label>
+    <div class="makes-head">
+      <div>
+        <p class="eyebrow">What it makes</p>
+        <h2 class="display acc-h2">Not templates. Posts that look like your practice made them.</h2>
       </div>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-lime done-hide" type="submit">Claim my place</button>
-      <p class="form-fine done-hide">No card needed. We'll email you to book a 20-minute setup call.</p>
-      <p class="form-msg" role="status" tabindex="-1"></p>
-    </form>
+      <p>Every post follows your brand kit. Tap a video for sound, or swipe the carousel.</p>
+    </div>
+
+    <ul class="makes makes-a" role="list">
+      <li class="mk mk-video">
+        <button class="reel-vid" type="button" aria-label="Play with sound: a reel Buzzbite made for its own Instagram">
+          <video src="/assets/reels/reel-minute.mp4" poster="/assets/reels/reel-minute.webp" muted loop playsinline preload="none"></video>
+          <span class="reel-sound" aria-hidden="true"></span>
+        </button>
+        <span class="mk-kind">Reels</span>
+        <p>Scenes, voice-over, music and captions, from one line in your plan.</p>
+        <span class="mk-real">Real Buzzbite post</span>
+      </li>
+      <li class="mk mk-video">
+        <button class="reel-vid" type="button" aria-label="Play with sound: an explainer Buzzbite made for its own Instagram">
+          <video src="/assets/reels/explainer-how.mp4" poster="/assets/reels/explainer-how.webp" muted loop playsinline preload="none"></video>
+          <span class="reel-sound" aria-hidden="true"></span>
+        </button>
+        <span class="mk-kind">Explainers</span>
+        <p>Animated text that walks clients through a rule or a process, step by step.</p>
+        <span class="mk-real">Real Buzzbite post</span>
+      </li>
+      <li class="mk mk-carousel">
+        <div class="car" aria-roledescription="carousel" aria-label="Example carousel: Making Tax Digital in five slides">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide s1"><span class="pg">1 / 5</span><strong>Making Tax Digital: <em>what changes for you in April</em></strong><span class="hint">Swipe &rarr;</span></div>
+            <div class="car-slide s2"><span class="pg">2 / 5</span><span class="big">£30k+</span><strong>From April 2027, sole traders and landlords with income over £30,000 join.</strong></div>
+            <div class="car-slide s3"><span class="pg">3 / 5</span><strong>What changes</strong><ul><li>Digital records</li><li>Updates to HMRC every quarter</li><li>Compatible software</li></ul></div>
+            <div class="car-slide s4"><span class="pg">4 / 5</span><strong>Start now, not in March.</strong><p>Moving your records over takes longer than you think.</p></div>
+            <div class="car-slide s5"><span class="pg">5 / 5</span><strong>We'll get you ready.</strong><p>Book a call with Harper &amp; Lowe.</p><span class="logo">HL</span></div>
+          </div>
+          <div class="car-nav"><button type="button" class="car-prev" aria-label="Previous slide">&larr;</button><span class="car-dots"></span><button type="button" class="car-next" aria-label="Next slide">&rarr;</button></div>
+        </div>
+        <span class="mk-kind">Carousels</span>
+        <p>Guides and checklists clients save, share and come back to.</p>
+      </li>
+    </ul>
+    <ul class="makes makes-b" role="list">
+      <li class="mk">
+        <div class="tile4 t-stat"><strong>£100</strong><span>The penalty for a late Self Assessment return. Even if you owe no tax.</span></div>
+        <span class="mk-kind">Graphics and stats</span>
+        <p>One number or fact that makes people act.</p>
+      </li>
+      <li class="mk">
+        <div class="tile4 t-remind"><span class="lbl">Reminder</span><strong>Payments on account are due <em>31 July.</em></strong><span class="sub">Not sure what you owe? Ask us.</span></div>
+        <span class="mk-kind">Deadline reminders</span>
+        <p>Timely nudges that bring records and questions in early.</p>
+      </li>
+      <li class="mk">
+        <div class="tile4 t-photo" style="background-image:url(/assets/img/team.webp)"><strong>Meet Sarah, <em>our new payroll lead</em></strong></div>
+        <span class="mk-kind">Team and practice news</span>
+        <p>New starters, client wins and milestones. Your photos or fresh ones.</p>
+      </li>
+    </ul>
+    <p class="acc-note">The reel and the explainer are real posts Buzzbite made for its own Instagram. The others are examples for a made-up practice, Harper &amp; Lowe; yours would use your own brand.</p>
   </div>
 </section>
 
-<!-- 8. Questions -->
+<!-- 5. Trust -->
+<section class="acc-dark acc-trust">
+  <div class="wrap trust-grid">
+    <div>
+      <p class="eyebrow">You stay in control</p>
+      <h2 class="display acc-h2">Your name is on every post. <span class="lime">So you have the final say.</span></h2>
+    </div>
+    <ul class="trust" role="list">
+      <li><strong>Nothing goes out without your OK</strong><p>Approve, edit the text yourself, or ask for a change in plain words.</p></li>
+      <li><strong>Information, not advice</strong><p>Posts stick to deadlines and well-known rules, never advice for a particular client.</p></li>
+      <li><strong>Your brand, not a pack</strong><p>Your logo, colours, fonts, photos and tone of voice. No other firm gets your posts.</p></li>
+      <li><strong>A minute a day</strong><p>Review from your phone between client calls. Even in busy season.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Founding practices -->
+<section class="acc-founding" id="founding">
+  <div class="wrap founding-grid">
+    <div>
+      <p class="eyebrow">Founding practices</p>
+      <h2 class="display acc-h2">Join our first 20 UK practices.</h2>
+      <p class="founding-lede">We're working closely with a small group of practices to shape Buzzbite. In return for your honest feedback:</p>
+      <div class="founding-cta">
+        <a class="btn btn-ink" href="#free-posts">Start with 3 free posts</a>
+        <span>We'll tell you about the founding place when we send them.</span>
+      </div>
+    </div>
+    <ul class="founding-list" role="list">
+      <li><b>We set it up for you</b><span>Your brand kit and first month of posts, built for you and walked through on a 20-minute call.</span></li>
+      <li><b>30 days free</b><span>Twice the usual trial. No card needed.</span></li>
+      <li><b>Half price for life</b><span>Growth for <strong>£39.50 a month instead of £79</strong>, for as long as you stay.</span></li>
+      <li><b>60-day money back</b><span>Not happy in your first 60 days of paying? Full refund.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. Questions -->
 <section class="acc-paper" id="faq">
   <div class="wrap acc-faq-wrap">
     <h2 class="display acc-h2">Questions practices ask.</h2>
@@ -228,20 +244,24 @@
         <p>It can, which is why nothing is published until you approve it. Posts stick to general information, like deadlines and well-known rules, and never give advice for a particular client. If a figure or line isn't right, change it or ask for a new version in plain words.</p>
       </details>
       <details>
-        <summary>What happens on 1 February?</summary>
-        <p>We'll ask if you'd like to stay. If you do, you choose Growth and pay £39.50 a month instead of £79, for as long as you stay. If you don't, your posts stop and you owe nothing.</p>
-      </details>
-      <details>
-        <summary>What does "for life" mean?</summary>
-        <p>Your founding price stays at £39.50 a month for as long as your subscription runs, even when our prices go up. If you cancel and come back later, it's the standard price.</p>
+        <summary>What do the 3 free posts commit me to?</summary>
+        <p>Nothing. We make 3 posts for your practice from your website and email them to you. Use them, ignore them or ask us to keep going.</p>
       </details>
       <details>
         <summary>Will the posts look generic?</summary>
         <p>No. Buzzbite builds your brand kit from your website: your logo, colours, fonts and the way you write. You can add photos of your team and office too.</p>
       </details>
       <details>
-        <summary>Which platforms?</summary>
-        <p>During the free period, one account: LinkedIn or Instagram. On Growth, LinkedIn, Instagram and TikTok.</p>
+        <summary>How much of my time does it take?</summary>
+        <p>A few minutes to set up, then a minute or two a day to approve posts from your phone.</p>
+      </details>
+      <details>
+        <summary>Which platforms does it post to?</summary>
+        <p>LinkedIn and Instagram on every plan, and TikTok on Growth and above.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Plans start at £39 a month for 12 posts. Growth is £79 a month for 30 posts, more video and TikTok. Founding practices get Growth for £39.50 a month for life. Prices exclude VAT.</p>
       </details>
     </div>
   </div>
@@ -249,8 +269,8 @@
 
 <section class="acc-end">
   <div class="wrap">
-    <h2 class="display">January handled. <span class="lime">Before it starts.</span></h2>
-    <a class="btn btn-lime" href="#claim">Claim a founding place</a>
+    <h2 class="display">See your practice's posts <span class="lime">before you decide.</span></h2>
+    <a class="btn btn-lime" href="#free-posts">Get my 3 free posts</a>
   </div>
 </section>
 </main>
@@ -262,6 +282,7 @@
       <a href="/">AI social media manager</a>
       <a href="/influencer-marketing">Influencer marketing</a>
       <a href="/blog.html">Blog</a>
+      <a href="https://app.buzzbite.io/signup">Start free trial</a>
       <a href="https://app.buzzbite.io">Sign in</a>
       <a href="/privacy">Privacy</a>
       <a href="#" data-cookie-settings>Cookie settings</a>
@@ -271,14 +292,30 @@
   </div>
 </footer>
 <script>
-/* Days until the Self Assessment deadline (UK time). The bar hides once it has passed. */
+/* Example carousel: arrows and dots for the swipeable slides. */
 (function () {
-  var end = Date.UTC(2027, 0, 31, 23, 59, 59), now = Date.now();
-  var bar = document.getElementById("countdown");
-  if (now > end) { bar.hidden = true; return; }
-  var days = Math.ceil((end - now) / 864e5);
-  document.getElementById("cd-days").textContent = days;
-  document.getElementById("cd-label").textContent = days === 1 ? "day to go" : "days to go";
+  var car = document.querySelector(".car"); if (!car) return;
+  var track = car.querySelector(".car-track"), slides = track.children, dots = car.querySelector(".car-dots");
+  for (var i = 0; i < slides.length; i++) dots.appendChild(document.createElement("i"));
+  function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(n) { n = Math.max(0, Math.min(slides.length - 1, n)); track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" }); }
+  function mark() { var c = current(); Array.prototype.forEach.call(dots.children, function (d, j) { d.className = j === c ? "on" : ""; }); }
+  car.querySelector(".car-prev").addEventListener("click", function () { go(current() - 1); });
+  car.querySelector(".car-next").addEventListener("click", function () { go(current() + 1); });
+  track.addEventListener("scroll", function () { window.requestAnimationFrame(mark); });
+  mark();
+})();
+/* Promo links (buzzbite.io/accountants?code=...): remember the code for 30 days and carry it to sign-up. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("code"), k = "bb_code";
+    if (q && /^[A-Za-z0-9_-]{2,40}$/.test(q)) localStorage.setItem(k, JSON.stringify({ c: q.toUpperCase(), t: Date.now() }));
+    var s = JSON.parse(localStorage.getItem(k) || "null");
+    if (!s || Date.now() - s.t > 30 * 864e5) return;
+    document.querySelectorAll('a[href^="https://app.buzzbite.io/signup"]').forEach(function (a) {
+      var u = new URL(a.href); u.searchParams.set("code", s.c); a.href = u.toString();
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
