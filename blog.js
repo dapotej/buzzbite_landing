@@ -92,6 +92,11 @@
         .replace(/<(iframe|object|embed|form)[\s\S]*?<\/\1>/gi, "")
         .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
         .replace(/javascript\s*:/gi, "");
+      // An image that can't load (e.g. from an old host) is hidden rather than shown broken.
+      document.querySelectorAll("#post-body img").forEach(function (im) {
+        im.loading = "lazy";
+        im.addEventListener("error", function () { var f = im.closest("figure"); (f || im).style.display = "none"; });
+      });
       loadingEl.hidden = true; article.hidden = false;
     }).catch(function () { loadingEl.textContent = "Couldn't load this article. Refresh the page to try again."; });
   }
