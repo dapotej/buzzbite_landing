@@ -7,7 +7,7 @@ Static HTML and CSS, no build step. Hosted on Cloudflare Pages (`_redirects`, `_
 |---|---|
 | Home: social media on autopilot | `index.html` |
 | Influencer marketing | `influencer-marketing.html` (served at `/influencer-marketing`) |
-| Blog | `blog.html`, `blog-post.html`, `blog/posts.json` (older design, loads `nav.html`/`footer.html` via `components.js`) |
+| Blog | `blog.html`, `blog-post.html`, `blog.js`, `blog.css`, `blog/posts.json` (same header and footer as the rest of the site) |
 
 - Shared styles: `site.css`. Images and logos: `assets/`.
 - Forms (`site.js`): the waitlist, campaign enquiries and creator sign-ups are sent to the Buzzbite app

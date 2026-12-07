@@ -63,3 +63,13 @@
     });
   });
 })();
+
+// Marks the current page in the header and menu.
+(function () {
+  var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  if (here === "/blog-post") here = "/blog";
+  document.querySelectorAll(".nav-links a, .nav-menu nav a").forEach(function (a) {
+    var u = new URL(a.href, location.href);
+    if (u.origin === location.origin && !u.hash && (u.pathname.replace(/\/$/, "") || "/") === here) a.setAttribute("aria-current", "page");
+  });
+})();
