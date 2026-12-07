@@ -44,7 +44,7 @@
           if (!r.ok) throw new Error(r.data && r.data.error);
           form.classList.add("form-done");
           msg.className = "form-msg ok";
-          msg.textContent = THANKS[kind] || "Thanks.";
+          msg.textContent = form.getAttribute("data-thanks") || THANKS[kind] || "Thanks.";
           msg.focus();
         })
         .catch(function (err) {
