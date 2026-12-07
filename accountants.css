@@ -95,8 +95,8 @@
 .mk { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .mk-kind { margin-top: 6px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
 .mk p { margin: 0; font-size: 15px; line-height: 1.5; }
-.mk-real { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 11px; font-weight: 800; }
-.mk .reel-vid { border-color: var(--paper-line); box-shadow: 0 16px 34px rgba(23,18,42,.18); }
+.mk .reel-vid { border-color: var(--paper-line); box-shadow: 0 16px 34px rgba(23,18,42,.18); cursor: default; }
+.mk .reel-vid:hover { transform: none; border-color: var(--paper-line); }
 
 .tile4 { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--display); background-size: cover; background-position: center; }
 .t-stat { background: #E8B04B; color: #12355B; justify-content: center; gap: 12px; }
