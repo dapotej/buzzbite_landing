@@ -1,10 +1,11 @@
-// Sends website forms (waitlist, campaign enquiries, creator sign-ups) to the Buzzbite app.
+// Sends website forms (waitlist, campaign enquiries, creator sign-ups, contact messages) to the Buzzbite app.
 (function () {
   var ENDPOINT = "https://app.buzzbite.io/api/public/leads";
   var THANKS = {
     waitlist: "You're on the list. We'll be in touch when your spot opens.",
     campaign: "Thanks. We'll come back to you within two working days.",
     creator: "Thanks. We'll email you when a campaign fits your audience.",
+    contact: "Thanks. Your message is with us and we'll reply by email.",
   };
 
   function field(form, name) {
@@ -23,6 +24,12 @@
         msg.className = "form-msg err";
         msg.textContent = "Enter a valid email address.";
         form.elements.email.focus();
+        return;
+      }
+      if (form.elements.message && form.elements.message.required && field(form, "message").length < 5) {
+        msg.className = "form-msg err";
+        msg.textContent = "Tell us a little about what you need.";
+        form.elements.message.focus();
         return;
       }
       var label = button.textContent;
