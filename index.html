@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261207">
+<link rel="stylesheet" href="/site.css?v=20261207b">
 <script src="/site.js?v=20261128" defer></script>
 <script src="/consent.js?v=20261201b" defer></script>
-<script src="/reels.js?v=20261207" defer></script>
+<script src="/reels.js?v=20261207b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,6 @@
   <a class="brand" href="/" aria-label="Buzzbite home"><img src="/assets/wordmark-white.png?v=2" alt="Buzzbite" width="143" height="28"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="#how">How it works</a>
-    <a href="#reels">Videos</a>
     <a href="#makes">What it makes</a>
     <a href="#who">Who it's for</a>
     <a href="#pricing">Pricing</a>
@@ -96,61 +95,6 @@
   </div>
 </div>
 
-<section id="reels" class="reels">
-  <div class="wrap">
-    <div class="formats-head">
-      <div class="stack" style="max-width:700px">
-        <p class="eyebrow">Made by Buzzbite</p>
-        <h2 class="display h2">Real videos. <span class="violet">From a one-line idea.</span></h2>
-      </div>
-      <p>Each of these started as one line in Buzzbite&rsquo;s plan. It wrote the script, recorded the voice, animated it and posted it. Tap one for sound.</p>
-    </div>
-    <ul class="reel-row" role="list">
-      <li class="reel-card">
-        <button class="reel-vid" type="button" aria-label="Play with sound: how Buzzbite works in four steps">
-          <video src="/assets/reels/explainer-how.mp4" poster="/assets/reels/explainer-how.webp" muted loop playsinline preload="none"></video>
-          <span class="reel-sound" aria-hidden="true"></span>
-        </button>
-        <span class="reel-kind">Explainer</span>
-        <p class="reel-idea">&ldquo;How Buzzbite works in four steps&rdquo;</p>
-      </li>
-      <li class="reel-card">
-        <button class="reel-vid" type="button" aria-label="Play with sound: a minute a day, from your phone">
-          <video src="/assets/reels/reel-minute.mp4" poster="/assets/reels/reel-minute.webp" muted loop playsinline preload="none"></video>
-          <span class="reel-sound" aria-hidden="true"></span>
-        </button>
-        <span class="reel-kind">Reel</span>
-        <p class="reel-idea">&ldquo;A minute a day, from your phone&rdquo;</p>
-      </li>
-      <li class="reel-card">
-        <button class="reel-vid" type="button" aria-label="Play with sound: a talking video for a beauty brand">
-          <video src="/assets/reels/talk-ada.mp4" poster="/assets/reels/talk-ada.webp" muted loop playsinline preload="none"></video>
-          <span class="reel-sound" aria-hidden="true"></span>
-        </button>
-        <span class="reel-kind">Talking video</span>
-        <p class="reel-idea">&ldquo;December promo for a beauty brand&rdquo;</p>
-      </li>
-      <li class="reel-card">
-        <button class="reel-vid" type="button" aria-label="Play with sound: why your social presence matters">
-          <video src="/assets/reels/explainer-why.mp4" poster="/assets/reels/explainer-why.webp" muted loop playsinline preload="none"></video>
-          <span class="reel-sound" aria-hidden="true"></span>
-        </button>
-        <span class="reel-kind">Explainer</span>
-        <p class="reel-idea">&ldquo;Why your social presence matters&rdquo;</p>
-      </li>
-      <li class="reel-card">
-        <button class="reel-vid" type="button" aria-label="Play with sound: set up your brand once">
-          <video src="/assets/reels/reel-setup.mp4" poster="/assets/reels/reel-setup.webp" muted loop playsinline preload="none"></video>
-          <span class="reel-sound" aria-hidden="true"></span>
-        </button>
-        <span class="reel-kind">Reel</span>
-        <p class="reel-idea">&ldquo;Set up your brand once&rdquo;</p>
-      </li>
-    </ul>
-    <p class="note" style="margin-top:18px">Made by Buzzbite for its own Instagram. The presenter in talking videos is AI.</p>
-  </div>
-</section>
-
 <section class="paper">
   <div class="wrap">
     <h2 class="display h2-xl" style="max-width:900px;margin-bottom:48px">You know you should post. <span class="purple">You never get round to it.</span></h2>
@@ -189,37 +133,49 @@
         <p class="eyebrow">What it makes</p>
         <h2 class="display h2">Not templates. Posts that look like you made them.</h2>
       </div>
-      <p>Every post follows your brand kit: your colours, your fonts, your logo, your voice.</p>
+      <p>Every post follows your brand kit: your colours, your fonts, your logo, your voice. Tap a video for sound.</p>
     </div>
-    <div class="grid-4">
-      <figure class="format">
+    <ul class="reel-row" role="list">
+      <li class="reel-card">
+        <button class="reel-vid" type="button" aria-label="Play with sound: a minute a day, from your phone">
+          <video src="/assets/reels/reel-minute.mp4" poster="/assets/reels/reel-minute.webp" muted loop playsinline preload="none"></video>
+          <span class="reel-sound" aria-hidden="true"></span>
+        </button>
+        <span class="reel-kind">Reels</span>
+        <p class="reel-idea">Scenes, voice-over, music and captions. From one line in the plan.</p>
+      </li>
+      <li class="reel-card">
+        <button class="reel-vid" type="button" aria-label="Play with sound: how Buzzbite works in four steps">
+          <video src="/assets/reels/explainer-how.mp4" poster="/assets/reels/explainer-how.webp" muted loop playsinline preload="none"></video>
+          <span class="reel-sound" aria-hidden="true"></span>
+        </button>
+        <span class="reel-kind">Explainers</span>
+        <p class="reel-idea">Animated text and screens that explain your product, step by step.</p>
+      </li>
+      <li class="reel-card">
         <div class="tile photo" style="background-image:url(/assets/img/team.webp)"><p class="line">Your next hire is <span class="lime">already here</span></p></div>
-        <figcaption>Photo posts</figcaption>
-      </figure>
-      <figure class="format">
-        <div class="tile photo" style="background-image:url(/assets/img/skyline.webp)">
-          <span class="chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>0:08</span>
-          <p class="line">The city never stops. <span class="violet">Neither do we.</span></p>
-        </div>
-        <figcaption>Videos and motion</figcaption>
-      </figure>
-      <figure class="format">
+        <span class="reel-kind">Photo posts</span>
+        <p class="reel-idea">Your photos or fresh ones, with your headline on top.</p>
+      </li>
+      <li class="reel-card">
         <div class="tile solid purple-tile">
           <span class="chip" style="position:static;align-self:flex-end;background:rgba(255,255,255,.16)">1 / 6</span>
           <p class="display" style="font-size:30px;line-height:1;color:#fff">5 things to check before you <span class="lime">sign a lease</span></p>
-          <span style="color:#DED4F5;font-size:13px;font-weight:600">Swipe →</span>
+          <span style="color:#DED4F5;font-size:13px;font-weight:600">Swipe &rarr;</span>
         </div>
-        <figcaption>Carousels</figcaption>
-      </figure>
-      <figure class="format">
+        <span class="reel-kind">Carousels</span>
+        <p class="reel-idea">Tips and lists people save and share.</p>
+      </li>
+      <li class="reel-card">
         <div class="tile solid paper-tile">
           <span class="display purple" style="font-size:84px;line-height:.9;letter-spacing:-0.04em">48h</span>
           <p class="display" style="font-size:22px;line-height:1.05;font-weight:700;color:#17122A">from order to your door, anywhere in Lagos</p>
         </div>
-        <figcaption>Graphics and stats</figcaption>
-      </figure>
-    </div>
-    <p class="note" style="margin-top:20px">Example posts for illustration.</p>
+        <span class="reel-kind">Graphics and stats</span>
+        <p class="reel-idea">Offers, numbers and announcements, on brand.</p>
+      </li>
+    </ul>
+    <p class="note" style="margin-top:20px">The two videos are real posts Buzzbite made for its own Instagram. The other three are examples.</p>
   </div>
 </section>
 
