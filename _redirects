@@ -11,3 +11,13 @@
 /about.html              /influencer-marketing           301
 /careers                 /                               301
 /careers.html            /                               301
+
+# Short links for Buzzbite's own profiles: each lands on the home page tagged with where it came from,
+# so sign-ups from it are credited in Admin → Onboarding.
+/ig       /?src=instagram   302
+/tt       /?src=tiktok      302
+/li       /?src=linkedin    302
+/fb       /?src=facebook    302
+/yt       /?src=youtube     302
+/x        /?src=x           302
+/email    /?src=email       302
