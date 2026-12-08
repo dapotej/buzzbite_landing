@@ -73,3 +73,28 @@
     if (u.origin === location.origin && !u.hash && (u.pathname.replace(/\/$/, "") || "/") === here) a.setAttribute("aria-current", "page");
   });
 })();
+
+// Where the visitor came from, added to the app's sign-up links so the onboarding funnel in the
+// admin can tell which ads and sites bring people who go on to use Buzzbite. Only a short label
+// ("chatgpt-ad", "google.com"), never a click id. Remembered across pages only after the visitor
+// accepts cookies; otherwise only links on the page they landed on carry it.
+(function () {
+  var p = new URLSearchParams(location.search), src = "";
+  if (p.get("oppref")) src = "chatgpt-ad";
+  else if (p.get("utm_source")) src = p.get("utm_source");
+  else if (p.get("gclid")) src = "google-ad";
+  else if (document.referrer) {
+    try { var h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (!/(^|\.)buzzbite\.io$/.test(h)) src = h; } catch (e) {}
+  }
+  src = String(src).toLowerCase().replace(/[^a-z0-9._\-]/g, "").slice(0, 40);
+  var consent = /(?:^|;\s*)bb_consent=yes/.test(document.cookie);
+  try {
+    if (consent && src) sessionStorage.setItem("bb_src", src);
+    else if (consent) src = sessionStorage.getItem("bb_src") || "";
+  } catch (e) {}
+  if (!src) return;
+  document.querySelectorAll('a[href^="https://app.buzzbite.io/signup"]').forEach(function (a) {
+    var u = new URL(a.href);
+    if (!u.searchParams.has("src")) { u.searchParams.set("src", src); a.href = u.toString(); }
+  });
+})();
